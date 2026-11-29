@@ -1,0 +1,1540 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F6F1E7">
+
+    <title>Firhan Adib | A Personal Journal</title>
+
+    <meta name="description"
+        content="Explore the personal story, education, achievements, and memories of Firhan Adib Bin Mohamad.">
+
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap"
+        rel="stylesheet">
+
+    <!-- ORIGINAL EXTERNAL STYLESHEET -->
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- PAGE-SPECIFIC INTERNAL CSS -->
+
+    <style>
+
+        /* =========================
+           ACCESSIBILITY SKIP LINK
+        ========================== */
+
+        .home-skip-link {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            z-index: 10000;
+            padding: 12px 20px;
+            background: var(--olive-dark, #48553D);
+            color: var(--paper, #FFFCF6);
+            border: 2px solid #F6F1E7;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transform: translateY(-200%);
+            transition: transform 0.2s ease;
+        }
+
+        .home-skip-link:focus {
+            transform: translateY(0);
+            outline: 2px solid var(--terracotta, #B77B60);
+            outline-offset: 3px;
+        }
+
+        #mainContent {
+            scroll-margin-top: 100px;
+        }
+
+        /* =========================
+           SEMANTIC PHOTO ELEMENTS
+        ========================== */
+
+        figure.portrait-frame {
+            margin: 0;
+        }
+
+        .portrait-caption .portrait-caption-name {
+            margin: 0;
+            font-family: var(--heading-font, 'Playfair Display', Georgia, serif);
+            font-size: 24px;
+            font-weight: 500;
+            line-height: 1.3;
+            color: var(--ink, #292C25);
+        }
+
+        /* =========================
+           PHOTOGRAPHIC CHAPTERS
+        ========================== */
+
+        .home-chapter-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
+            margin-top: 45px;
+        }
+
+        .home-chapter-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            padding: 22px;
+            background: var(--paper, #FFFCF6);
+            border: 1px solid var(--line, #D9D2C4);
+            color: var(--ink, #292C25);
+            text-decoration: none;
+            transition:
+                border-color 0.35s ease,
+                box-shadow 0.35s ease,
+                transform 0.35s ease;
+        }
+
+        .home-chapter-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--olive, #687454);
+            box-shadow: 0 15px 35px rgba(41, 44, 37, 0.08);
+        }
+
+        .home-chapter-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding-bottom: 18px;
+            color: var(--olive-dark, #48553D);
+            font-family: var(--body-font, 'DM Sans', sans-serif);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .home-chapter-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--line, #D9D2C4);
+            font-size: 19px;
+            transition:
+                background 0.3s ease,
+                color 0.3s ease,
+                border-color 0.3s ease;
+        }
+
+        .home-chapter-card:hover .home-chapter-arrow {
+            background: var(--olive-dark, #48553D);
+            border-color: var(--olive-dark, #48553D);
+            color: var(--paper, #FFFCF6);
+        }
+
+        /* CHAPTER PHOTOGRAPH */
+
+        .home-chapter-photo {
+            position: relative;
+            margin: 0;
+        }
+
+        .home-chapter-image {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 16 / 10;
+            background: var(--paper-dark, #EDE5D7);
+            border: 1px solid var(--line, #D9D2C4);
+        }
+
+        .home-chapter-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.6s ease;
+        }
+
+        .home-chapter-card:hover .home-chapter-image img {
+            transform: scale(1.035);
+        }
+
+        .home-chapter-photo-label {
+            position: absolute;
+            left: 12px;
+            bottom: 12px;
+            max-width: calc(100% - 24px);
+            padding: 9px 12px;
+            background: var(--paper, #FFFCF6);
+            color: var(--olive-dark, #48553D);
+            font-family: var(--body-font, 'DM Sans', sans-serif);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .home-chapter-caption {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--line, #D9D2C4);
+            color: var(--muted, #77766B);
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* CHAPTER CONTENT */
+
+        .home-chapter-body {
+            flex: 1;
+            padding: 25px 0 30px;
+        }
+
+        .home-chapter-symbol {
+            display: block;
+            margin-bottom: 15px;
+            color: var(--terracotta, #B77B60);
+            font-size: 27px;
+            line-height: 1;
+        }
+
+        .home-chapter-body h3 {
+            margin: 0 0 15px;
+            color: var(--ink, #292C25);
+            font-family: var(--heading-font, 'Playfair Display', Georgia, serif);
+            font-size: clamp(29px, 3vw, 42px);
+            font-weight: 500;
+            line-height: 1.2;
+            letter-spacing: -1.3px;
+        }
+
+        .home-chapter-body h3 em {
+            color: var(--olive, #687454);
+            font-weight: 400;
+        }
+
+        .home-chapter-body p {
+            max-width: 420px;
+            margin: 0;
+            color: var(--muted, #77766B);
+            font-family: var(--body-font, 'DM Sans', sans-serif);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .home-chapter-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 18px;
+            border-top: 1px solid var(--line, #D9D2C4);
+            color: var(--olive-dark, #48553D);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .home-chapter-bottom span:last-child {
+            color: var(--muted, #77766B);
+        }
+
+        .home-chapter-note {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid var(--line, #D9D2C4);
+            color: var(--olive-dark, #48553D);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+        }
+
+        /* =========================
+           KEYBOARD ACCESSIBILITY
+        ========================== */
+
+        .site-logo:focus-visible,
+        .nav-link:focus-visible,
+        .menu-toggle:focus-visible,
+        .editorial-button:focus-visible,
+        .text-link:focus-visible,
+        .home-chapter-card:focus-visible,
+        .footer-logo:focus-visible,
+        .footer-navigation a:focus-visible,
+        .back-to-top:focus-visible {
+            outline: 2px solid var(--olive-dark, #48553D);
+            outline-offset: 5px;
+        }
+
+        .site-footer a:focus-visible {
+            outline-color: var(--cream, #F6F1E7);
+        }
+
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================== */
+
+        @media (max-width: 760px) {
+
+            .home-chapter-grid {
+                grid-template-columns: 1fr;
+                gap: 22px;
+                margin-top: 30px;
+            }
+
+            .home-chapter-card {
+                padding: 18px;
+            }
+
+            .home-chapter-body {
+                padding: 22px 0;
+            }
+
+            .home-chapter-body h3 {
+                font-size: 34px;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .portrait-caption .portrait-caption-name {
+                font-size: 21px;
+            }
+
+            .home-skip-link {
+                font-size: 12px;
+                padding: 10px 16px;
+            }
+
+            .home-chapter-card {
+                padding: 14px;
+            }
+
+            .home-chapter-top {
+                padding-bottom: 13px;
+            }
+
+            .home-chapter-arrow {
+                width: 34px;
+                height: 34px;
+            }
+
+            .home-chapter-image {
+                aspect-ratio: 4 / 3;
+            }
+
+            .home-chapter-photo-label {
+                left: 8px;
+                bottom: 8px;
+                padding: 7px 9px;
+                font-size: 8px;
+            }
+
+            .home-chapter-caption {
+                font-size: 8px;
+                letter-spacing: 0.6px;
+            }
+
+            .home-chapter-body h3 {
+                font-size: 30px;
+            }
+
+            .home-chapter-body p {
+                font-size: 12px;
+            }
+
+            .home-chapter-bottom,
+            .home-chapter-note {
+                font-size: 9px;
+                letter-spacing: 0.7px;
+            }
+
+        }
+
+        /* =========================
+           REDUCED MOTION SUPPORT
+        ========================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            .home-skip-link,
+            .home-chapter-card,
+            .home-chapter-image img,
+            .home-chapter-arrow,
+            .hero-portrait,
+            .editorial-button,
+            .text-link,
+            .back-to-top {
+                transition: none;
+                animation: none;
+            }
+
+            .home-chapter-card:hover,
+            .home-chapter-card:hover .home-chapter-image img {
+                transform: none;
+            }
+
+        }
+
+    </style>
+
+    <!-- FALLBACK WHEN JAVASCRIPT IS DISABLED -->
+
+    <noscript>
+
+        <style>
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+
+            .main-nav {
+                display: flex !important;
+                position: static !important;
+                flex-wrap: wrap;
+                visibility: visible !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+
+            .header-inner {
+                flex-wrap: wrap;
+            }
+
+            .menu-toggle,
+            .back-to-top {
+                display: none !important;
+            }
+
+        </style>
+
+    </noscript>
+
+</head>
+
+<body>
+
+    <!-- ACCESSIBILITY SKIP LINK -->
+
+    <a href="#mainContent" class="home-skip-link">
+        Skip to main content
+    </a>
+
+    <!-- =========================
+         NAVIGATION
+    ========================== -->
+
+    <header class="site-header">
+
+        <div class="header-inner container">
+
+            <a href="index.html" class="site-logo">
+                firhan<span class="logo-dot">.</span>journal
+            </a>
+
+            <nav class="main-nav"
+                id="mainNav"
+                aria-label="Main navigation">
+
+                <a href="index.html"
+                    class="nav-link active"
+                    aria-current="page">
+
+                    Home
+
+                </a>
+
+                <a href="background.html" class="nav-link">
+
+                    Background
+
+                </a>
+
+                <a href="edu.html" class="nav-link">
+
+                    Education
+
+                </a>
+
+                <a href="exp.html" class="nav-link">
+
+                    Journey &amp; Milestones
+
+                </a>
+
+                <a href="gallery.html" class="nav-link">
+
+                    Gallery
+
+                </a>
+
+            </nav>
+
+            <!-- MOBILE MENU BUTTON -->
+
+            <button class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-controls="mainNav"
+                aria-expanded="false">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main id="mainContent" tabindex="-1">
+
+        <!-- =========================
+             HERO SECTION
+        ========================== -->
+
+        <section class="hero-section">
+
+            <div class="container">
+
+                <div class="hero-topline">
+
+                    <span>THE PERSONAL JOURNAL</span>
+
+                    <span>
+                        EST. 2026 &nbsp; / &nbsp; VOL. 01
+                    </span>
+
+                </div>
+
+                <div class="hero-grid">
+
+                    <!-- HERO TEXT -->
+
+                    <div class="hero-content reveal">
+
+                        <div class="editorial-label">
+
+                            <span class="label-line"></span>
+
+                            A STORY WORTH TELLING
+
+                        </div>
+
+                        <h1 class="hero-title">
+
+                            A Little
+
+                            <em>About</em>
+
+                            <span>Firhan.</span>
+
+                        </h1>
+
+                        <p class="hero-intro">
+
+                            Meet Firhan Adib Bin Mohamad.
+
+                        </p>
+
+                        <p class="hero-description">
+
+                            A student with an interest in technology,
+                            entertainment, creativity, and the little
+                            things that make everyday life meaningful.
+                            This journal offers a glimpse into his
+                            background, educational journey, personal
+                            achievements, and cherished memories.
+
+                        </p>
+
+                        <div class="hero-actions">
+
+                            <a href="background.html"
+                                class="editorial-button">
+
+                                Discover His Story
+
+                                <span aria-hidden="true">↗</span>
+
+                            </a>
+
+                            <a href="gallery.html"
+                                class="text-link">
+
+                                View the Gallery
+
+                                <span aria-hidden="true">→</span>
+
+                            </a>
+
+                        </div>
+
+                        <div class="hero-bottom-note">
+
+                            <span class="note-star"
+                                aria-hidden="true">✳</span>
+
+                            A collection of moments,
+                            milestones &amp; memories.
+
+                        </div>
+
+                    </div>
+
+                    <!-- HERO PORTRAIT -->
+
+                    <div class="hero-visual reveal">
+
+                        <figure class="portrait-frame">
+
+                            <div class="portrait-top-label">
+
+                                FIG. 01 — THE PERSON
+
+                            </div>
+
+                            <img src="firhan1.jpg.jpeg"
+                                alt="Firhan Adib standing for a portrait photograph"
+                                class="hero-portrait"
+                                fetchpriority="high">
+
+                            <figcaption class="portrait-caption">
+
+                                <div>
+
+                                    <span class="caption-small">
+
+                                        INTRODUCING
+
+                                    </span>
+
+                                    <p class="portrait-caption-name">
+
+                                        Firhan Adib
+
+                                    </p>
+
+                                </div>
+
+                                <span class="caption-number">
+
+                                    01 / 05
+
+                                </span>
+
+                            </figcaption>
+
+                        </figure>
+
+                        <div class="portrait-stamp"
+                            aria-hidden="true">
+
+                            <span>PERSONAL</span>
+
+                            <strong>FA.</strong>
+
+                            <span>JOURNAL</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================
+             MARQUEE / DIVIDER
+        ========================== -->
+
+        <div class="editorial-divider">
+
+            <div class="container divider-inner">
+
+                <span>THE STORY</span>
+
+                <span class="divider-symbol"
+                    aria-hidden="true">✳</span>
+
+                <span>THE JOURNEY</span>
+
+                <span class="divider-symbol"
+                    aria-hidden="true">✳</span>
+
+                <span>THE MEMORIES</span>
+
+            </div>
+
+        </div>
+
+        <!-- =========================
+             EXPLORE THE CHAPTERS
+        ========================== -->
+
+        <section class="chapters-section section-spacing"
+            id="chapters"
+            aria-labelledby="chaptersTitle">
+
+            <div class="container">
+
+                <div class="chapters-heading reveal">
+
+                    <div>
+
+                        <div class="editorial-label">
+
+                            <span class="label-line"></span>
+
+                            THE CONTENTS
+
+                        </div>
+
+                        <h2 class="section-title"
+                            id="chaptersTitle">
+
+                            Explore the
+
+                            <em>Chapters.</em>
+
+                        </h2>
+
+                    </div>
+
+                    <p class="section-side-text">
+
+                        Four chapters to explore, each revealing
+                        a different part of Firhan's personal journey.
+                        Select a chapter to discover its story.
+
+                    </p>
+
+                </div>
+
+                <!-- PHOTOGRAPHIC CHAPTER GRID -->
+
+                <div class="home-chapter-grid">
+
+                    <!-- =====================
+                         CHAPTER 01
+                    ====================== -->
+
+                    <a href="background.html"
+                        class="home-chapter-card reveal">
+
+                        <div class="home-chapter-top">
+
+                            <span>CHAPTER 01 / THE PERSON</span>
+
+                            <span class="home-chapter-arrow"
+                                aria-hidden="true">
+
+                                ↗
+
+                            </span>
+
+                        </div>
+
+                        <figure class="home-chapter-photo">
+
+                            <div class="home-chapter-image">
+
+                                <img src="firhan8.jpeg"
+                                    alt="A candid photograph of Firhan with his friends"
+                                    loading="lazy"
+                                    decoding="async">
+
+                                <span class="home-chapter-photo-label">
+
+                                    FRIENDSHIP &amp; CONNECTIONS
+
+                                </span>
+
+                            </div>
+
+                            <figcaption class="home-chapter-caption">
+
+                                <span>PERSONAL LIFE</span>
+
+                                <span>ARCHIVE / 01</span>
+
+                            </figcaption>
+
+                        </figure>
+
+                        <div class="home-chapter-body">
+
+                            <span class="home-chapter-symbol"
+                                aria-hidden="true">
+
+                                ✳
+
+                            </span>
+
+                            <h3>
+
+                                His <em>Background.</em>
+
+                            </h3>
+
+                            <p>
+
+                                A closer look at Firhan's family,
+                                friendships, personality, interests,
+                                and the little things that make him
+                                who he is.
+
+                            </p>
+
+                        </div>
+
+                        <div class="home-chapter-bottom">
+
+                            <span>GET TO KNOW HIM</span>
+
+                            <span>01 — 04</span>
+
+                        </div>
+
+                    </a>
+
+                    <!-- =====================
+                         CHAPTER 02
+                    ====================== -->
+
+                    <a href="edu.html"
+                        class="home-chapter-card reveal">
+
+                        <div class="home-chapter-top">
+
+                            <span>CHAPTER 02 / THE LEARNING</span>
+
+                            <span class="home-chapter-arrow"
+                                aria-hidden="true">
+
+                                ↗
+
+                            </span>
+
+                        </div>
+
+                        <figure class="home-chapter-photo">
+
+                            <div class="home-chapter-image">
+
+                                <img src="firhan5.jpg"
+                                    alt="Photograph from Firhan's university journey at UiTM"
+                                    loading="lazy"
+                                    decoding="async">
+
+                                <span class="home-chapter-photo-label">
+
+                                    THE UNIVERSITY YEARS
+
+                                </span>
+
+                            </div>
+
+                            <figcaption class="home-chapter-caption">
+
+                                <span>ACADEMIC JOURNEY</span>
+
+                                <span>ARCHIVE / 02</span>
+
+                            </figcaption>
+
+                        </figure>
+
+                        <div class="home-chapter-body">
+
+                            <span class="home-chapter-symbol"
+                                aria-hidden="true">
+
+                                ✦
+
+                            </span>
+
+                            <h3>
+
+                                His <em>Education.</em>
+
+                            </h3>
+
+                            <p>
+
+                                Discover his academic journey,
+                                from his early school years to
+                                his current university studies,
+                                learning experiences, and milestones.
+
+                            </p>
+
+                        </div>
+
+                        <div class="home-chapter-bottom">
+
+                            <span>THE LEARNING JOURNEY</span>
+
+                            <span>02 — 04</span>
+
+                        </div>
+
+                    </a>
+
+                    <!-- =====================
+                         CHAPTER 03
+                    ====================== -->
+
+                    <a href="exp.html"
+                        class="home-chapter-card reveal">
+
+                        <div class="home-chapter-top">
+
+                            <span>CHAPTER 03 / THE EXPERIENCES</span>
+
+                            <span class="home-chapter-arrow"
+                                aria-hidden="true">
+
+                                ↗
+
+                            </span>
+
+                        </div>
+
+                        <figure class="home-chapter-photo">
+
+                            <div class="home-chapter-image">
+
+                                <img src="firhan12.jpg"
+                                    alt="A photograph from the outreach programme at Little Caliphs Kota Samarahan"
+                                    loading="lazy"
+                                    decoding="async">
+
+                                <span class="home-chapter-photo-label">
+
+                                    COMMUNITY OUTREACH
+
+                                </span>
+
+                            </div>
+
+                            <figcaption class="home-chapter-caption">
+
+                                <span>LITTLE CALIPHS KOTA SAMARAHAN</span>
+
+                                <span>ARCHIVE / 03</span>
+
+                            </figcaption>
+
+                        </figure>
+
+                        <div class="home-chapter-body">
+
+                            <span class="home-chapter-symbol"
+                                aria-hidden="true">
+
+                                ✧
+
+                            </span>
+
+                            <h3>
+
+                                His <em>Journey &amp; Milestones.</em>
+
+                            </h3>
+
+                            <p>
+
+                                Explore meaningful experiences,
+                                community involvement, personal
+                                accomplishments, and milestones
+                                worth celebrating.
+
+                            </p>
+
+                        </div>
+
+                        <div class="home-chapter-bottom">
+
+                            <span>MOMENTS OF GROWTH</span>
+
+                            <span>03 — 04</span>
+
+                        </div>
+
+                    </a>
+
+                    <!-- =====================
+                         CHAPTER 04
+                    ====================== -->
+
+                    <a href="gallery.html"
+                        class="home-chapter-card reveal">
+
+                        <div class="home-chapter-top">
+
+                            <span>CHAPTER 04 / THE MEMORIES</span>
+
+                            <span class="home-chapter-arrow"
+                                aria-hidden="true">
+
+                                ↗
+
+                            </span>
+
+                        </div>
+
+                        <figure class="home-chapter-photo">
+
+                            <div class="home-chapter-image">
+
+                                <img src="firhan9.jpg"
+                                    alt="A photograph from Firhan's personal collection"
+                                    loading="lazy"
+                                    decoding="async">
+
+                                <span class="home-chapter-photo-label">
+
+                                    THE PERSONAL COLLECTION
+
+                                </span>
+
+                            </div>
+
+                            <figcaption class="home-chapter-caption">
+
+                                <span>THE PHOTO JOURNAL</span>
+
+                                <span>ARCHIVE / 04</span>
+
+                            </figcaption>
+
+                        </figure>
+
+                        <div class="home-chapter-body">
+
+                            <span class="home-chapter-symbol"
+                                aria-hidden="true">
+
+                                ❋
+
+                            </span>
+
+                            <h3>
+
+                                His <em>Gallery.</em>
+
+                            </h3>
+
+                            <p>
+
+                                A visual collection of photographs,
+                                everyday adventures, favourite music,
+                                and memories captured through
+                                the years.
+
+                            </p>
+
+                        </div>
+
+                        <div class="home-chapter-bottom">
+
+                            <span>THROUGH THE LENS</span>
+
+                            <span>04 — 04</span>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+                <div class="home-chapter-note reveal">
+
+                    <span>
+
+                        ✳ FOUR CHAPTERS. ONE PERSONAL STORY.
+
+                    </span>
+
+                    <span>
+
+                        THE PERSONAL JOURNAL / VOL. 01
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================
+             CLOSING SECTION
+        ========================== -->
+
+        <section class="closing-section section-spacing"
+            aria-labelledby="closingTitle">
+
+            <div class="container closing-inner reveal">
+
+                <div class="editorial-label centered-label">
+
+                    <span class="label-line"></span>
+
+                    THE JOURNAL CONTINUES
+
+                    <span class="label-line"></span>
+
+                </div>
+
+                <h2 id="closingTitle">
+
+                    There is always
+
+                    <em>more to the story.</em>
+
+                </h2>
+
+                <p>
+
+                    Continue exploring the people, places,
+                    experiences, and memories that shape
+                    Firhan's journey.
+
+                </p>
+
+                <a href="background.html"
+                    class="editorial-button">
+
+                    Begin the Journey
+
+                    <span aria-hidden="true">↗</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+                <!-- FOOTER BRAND -->
+
+                <div class="footer-brand">
+
+                    <a href="index.html"
+                        class="footer-logo">
+
+                        firhan<span>.</span>journal
+
+                    </a>
+
+                    <p>
+
+                        A personal journal documenting the
+                        life, journey, and memories of
+                        Firhan Adib Bin Mohamad.
+
+                    </p>
+
+                </div>
+
+                <!-- FOOTER NAVIGATION -->
+
+                <nav class="footer-navigation"
+                    aria-label="Footer navigation">
+
+                    <span class="footer-heading">
+
+                        EXPLORE
+
+                    </span>
+
+                    <a href="index.html"
+                        aria-current="page">
+
+                        Home
+
+                    </a>
+
+                    <a href="background.html">
+
+                        Background
+
+                    </a>
+
+                    <a href="edu.html">
+
+                        Education
+
+                    </a>
+
+                    <a href="exp.html">
+
+                        Journey &amp; Milestones
+
+                    </a>
+
+                    <a href="gallery.html">
+
+                        Gallery
+
+                    </a>
+
+                    <a href="gallery.html#feedback">
+
+                        Feedback
+
+                    </a>
+
+                </nav>
+
+                <!-- FOOTER NOTE -->
+
+                <div class="footer-note">
+
+                    <span class="footer-heading">
+
+                        A PERSONAL JOURNAL
+
+                    </span>
+
+                    <p>
+
+                        Every chapter tells a story.
+                        Every memory holds a meaning.
+
+                    </p>
+
+                    <span class="footer-edition">
+
+                        VOL. 01 / 2026
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- COPYRIGHT -->
+
+            <div class="footer-bottom">
+
+                <span>
+
+                    &copy; 2026 Firhan Adib. All rights reserved.
+
+                </span>
+
+                <span>
+
+                    MADE WITH PURPOSE &amp; CREATIVITY
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- =========================
+         BACK TO TOP
+    ========================== -->
+
+    <button class="back-to-top"
+        id="backToTop"
+        type="button"
+        aria-label="Back to top">
+
+        ↑
+
+    </button>
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+        /* =========================
+           MOBILE NAVIGATION
+        ========================== */
+
+        const menuToggle =
+            document.getElementById("menuToggle");
+
+        const mainNav =
+            document.getElementById("mainNav");
+
+        function closeMenu() {
+
+            mainNav.classList.remove("open");
+
+            menuToggle.classList.remove("active");
+
+            menuToggle.setAttribute(
+                "aria-expanded", "false"
+            );
+
+            menuToggle.setAttribute(
+                "aria-label", "Open navigation menu"
+            );
+
+        }
+
+        menuToggle.addEventListener("click", () => {
+
+            const isOpen =
+                mainNav.classList.toggle("open");
+
+            menuToggle.classList.toggle(
+                "active", isOpen
+            );
+
+            menuToggle.setAttribute(
+                "aria-expanded", String(isOpen)
+            );
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen
+                    ? "Close navigation menu"
+                    : "Open navigation menu"
+            );
+
+        });
+
+        /* CLOSE MENU WHEN A LINK IS SELECTED */
+
+        document.querySelectorAll(".main-nav a")
+            .forEach(link => {
+
+                link.addEventListener(
+                    "click", closeMenu
+                );
+
+            });
+
+        /* CLOSE MENU WHEN CLICKING OUTSIDE */
+
+        document.addEventListener("click", event => {
+
+            if (
+                !mainNav.contains(event.target) &&
+                !menuToggle.contains(event.target)
+            ) {
+
+                closeMenu();
+
+            }
+
+        });
+
+        /* CLOSE MENU USING ESCAPE KEY */
+
+        document.addEventListener("keydown", event => {
+
+            if (
+                event.key === "Escape" &&
+                mainNav.classList.contains("open")
+            ) {
+
+                closeMenu();
+
+                menuToggle.focus();
+
+            }
+
+        });
+
+        /* =========================
+           REDUCED MOTION PREFERENCE
+        ========================== */
+
+        const reducedMotion =
+            window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+        /* =========================
+           BACK TO TOP
+        ========================== */
+
+        const backToTop =
+            document.getElementById("backToTop");
+
+        function updateBackToTop() {
+
+            const isVisible = window.scrollY > 350;
+
+            backToTop.classList.toggle(
+                "show", isVisible
+            );
+
+            backToTop.tabIndex = isVisible ? 0 : -1;
+
+            backToTop.setAttribute(
+                "aria-hidden", String(!isVisible)
+            );
+
+        }
+
+        window.addEventListener(
+            "scroll",
+            updateBackToTop,
+            { passive: true }
+        );
+
+        updateBackToTop();
+
+        backToTop.addEventListener("click", () => {
+
+            const mainContent =
+                document.getElementById("mainContent");
+
+            mainContent.focus({
+                preventScroll: true
+            });
+
+            window.scrollTo({
+
+                top: 0,
+
+                behavior: reducedMotion
+                    ? "auto"
+                    : "smooth"
+
+            });
+
+        });
+
+        /* =========================
+           SCROLL REVEAL ANIMATION
+        ========================== */
+
+        const revealElements =
+            document.querySelectorAll(".reveal");
+
+        if (
+            "IntersectionObserver" in window &&
+            !reducedMotion
+        ) {
+
+            const observer =
+                new IntersectionObserver(entries => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add(
+                                "visible"
+                            );
+
+                            observer.unobserve(
+                                entry.target
+                            );
+
+                        }
+
+                    });
+
+                }, {
+
+                    threshold: 0.08,
+
+                    rootMargin: "0px 0px 30px 0px"
+
+                });
+
+            revealElements.forEach(element => {
+
+                observer.observe(element);
+
+            });
+
+        } else {
+
+            revealElements.forEach(element => {
+
+                element.classList.add("visible");
+
+            });
+
+        }
+
+        /* =========================
+           KEYBOARD REVEAL SUPPORT
+        ========================== */
+
+        document.addEventListener("focusin", event => {
+
+            const revealParent =
+                event.target.closest(".reveal");
+
+            if (revealParent) {
+
+                revealParent.classList.add("visible");
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

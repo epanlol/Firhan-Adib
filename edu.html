@@ -1,0 +1,1493 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F6F1E7">
+
+    <title>Education | Firhan Adib's Personal Journal</title>
+
+    <meta name="description" content="Explore Firhan Adib's educational journey from SK Satria Jaya and SMK Matang Jaya to his Diploma in Information Management at UiTM.">
+
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ACCESSIBILITY */
+
+        .education-skip-link {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            z-index: 10000;
+            padding: 12px 20px;
+            background: var(--olive-dark, #48553D);
+            color: var(--paper, #F6F1E7);
+            border: 2px solid #F6F1E7;
+            font-family: "DM Sans", sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            transform: translateY(-200%);
+            transition: transform 0.2s ease;
+        }
+
+        .education-skip-link:focus {
+            transform: translateY(0);
+            outline: 2px solid #A76D50;
+            outline-offset: 3px;
+        }
+
+        #mainContent {
+            scroll-margin-top: 100px;
+        }
+
+        #mainContent:focus {
+            outline: none;
+        }
+
+        /* COMPACT CHAPTER HEADER */
+
+        .education-page-topline {
+            padding: 28px 0 0;
+            background: var(--cream);
+        }
+
+        .education-page-topline .hero-topline {
+            margin-bottom: 0;
+        }
+
+        .education-timeline-section {
+            padding-top: 65px;
+        }
+
+        /* ACADEMIC SUMMARY SECTION */
+
+        .education-summary-section {
+            padding: 90px 0;
+            background: var(--paper, #F6F1E7);
+            border-top: 1px solid var(--line, #D9D2C4);
+            border-bottom: 1px solid var(--line, #D9D2C4);
+        }
+
+        .education-summary-wrapper {
+            margin-top: 35px;
+            padding: 28px;
+            background: var(--cream, #FFFCF6);
+            border: 1px solid var(--line, #D9D2C4);
+            border-top: 3px solid var(--olive, #687454);
+        }
+
+        .education-summary-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding-bottom: 22px;
+        }
+
+        .education-summary-top span {
+            color: var(--olive-dark, #48553D);
+            font-family: "DM Sans", sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .education-summary-scroll {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .education-summary-scroll:focus-visible {
+            outline: 2px solid var(--olive-dark, #48553D);
+            outline-offset: 3px;
+        }
+
+        /* ACADEMIC SUMMARY TABLE */
+
+        .education-summary-table {
+            width: 100%;
+            min-width: 620px;
+            border-collapse: collapse;
+            text-align: left;
+            font-family: "DM Sans", sans-serif;
+        }
+
+        .education-summary-table caption {
+            padding: 0 0 18px;
+            color: var(--brown, #514638);
+            font-size: 13px;
+            line-height: 1.8;
+            text-align: left;
+            caption-side: top;
+        }
+
+        .education-summary-table thead {
+            background: var(--olive-dark, #48553D);
+            color: #FFFFFF;
+        }
+
+        .education-summary-table thead th {
+            padding: 17px 20px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            text-align: left;
+        }
+
+        .education-summary-table tbody th,
+        .education-summary-table tbody td {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--line, #D9D2C4);
+            vertical-align: middle;
+            text-align: left;
+        }
+
+        .education-summary-table tbody th {
+            font-family: "Playfair Display", serif;
+            font-size: 21px;
+            font-weight: 500;
+            line-height: 1.4;
+            color: var(--ink, #292C25);
+        }
+
+        .education-summary-table tbody td {
+            font-size: 12px;
+            line-height: 1.8;
+            color: var(--brown, #514638);
+        }
+
+        .education-summary-table tbody tr:nth-child(even) {
+            background: rgba(104, 116, 84, 0.05);
+        }
+
+        .education-summary-table tbody tr {
+            transition: background 0.25s ease;
+        }
+
+        .education-summary-table tbody tr:hover {
+            background: rgba(104, 116, 84, 0.12);
+        }
+
+        .education-table-stage {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--olive-dark, #48553D);
+            font-family: "DM Sans", sans-serif;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .education-table-current {
+            display: inline-block;
+            padding: 5px 9px;
+            background: #E4E9D9;
+            border: 1px solid #BFC9AE;
+            color: #48553D;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .education-table-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 22px;
+        }
+
+        .education-table-footer span {
+            color: var(--olive-dark, #48553D);
+            font-family: "DM Sans", sans-serif;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .education-table-mobile-hint {
+            display: none;
+            margin-top: 15px;
+            color: var(--brown, #514638);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        /* KEYBOARD ACCESSIBILITY */
+
+        .education-timeline-card:focus-visible,
+        .education-modal-close:focus-visible {
+            outline: 2px solid var(--olive-dark, #48553D);
+            outline-offset: 5px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 760px) {
+
+            .education-timeline-section {
+                padding-top: 40px;
+            }
+
+            .education-summary-section {
+                padding: 65px 0;
+            }
+
+            .education-summary-wrapper {
+                padding: 20px;
+                margin-top: 25px;
+            }
+
+            .education-summary-table thead th {
+                padding: 15px;
+            }
+
+            .education-summary-table tbody th,
+            .education-summary-table tbody td {
+                padding: 20px 15px;
+            }
+
+            .education-summary-table tbody th {
+                font-size: 19px;
+            }
+
+            .education-table-mobile-hint {
+                display: block;
+            }
+        }
+
+        @media (max-width: 520px) {
+
+            .education-page-topline {
+                padding-top: 20px;
+            }
+
+            .education-summary-section {
+                padding: 50px 0;
+            }
+
+            .education-summary-wrapper {
+                padding: 15px;
+            }
+
+            .education-summary-top span {
+                font-size: 9px;
+            }
+
+            .education-summary-table {
+                min-width: 580px;
+            }
+
+            .education-table-footer span {
+                font-size: 8px;
+            }
+        }
+
+        /* REDUCED MOTION */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            .education-skip-link,
+            .education-summary-table tbody tr {
+                transition: none;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+    </style>
+
+    <noscript>
+        <style>
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        </style>
+    </noscript>
+
+</head>
+
+<body>
+
+    <a href="#mainContent" class="education-skip-link">
+        Skip to main content
+    </a>
+
+    <!-- NAVIGATION -->
+
+    <header class="site-header">
+
+        <div class="header-inner container">
+
+            <a href="index.html" class="site-logo">
+                firhan<span class="logo-dot">.</span>journal
+            </a>
+
+            <nav class="main-nav" id="mainNav"
+                aria-label="Main navigation">
+
+                <a href="index.html" class="nav-link">
+                    Home
+                </a>
+
+                <a href="background.html" class="nav-link">
+                    Background
+                </a>
+
+                <a href="edu.html" class="nav-link active"
+                    aria-current="page">
+                    Education
+                </a>
+
+                <a href="exp.html" class="nav-link">
+                    Journey &amp; Milestones
+                </a>
+
+                <a href="gallery.html" class="nav-link">
+                    Gallery
+                </a>
+
+            </nav>
+
+            <button class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-controls="mainNav"
+                aria-expanded="false">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <main id="mainContent" tabindex="-1">
+
+        <!-- COMPACT CHAPTER LABEL -->
+
+        <div class="education-page-topline">
+
+            <div class="container">
+
+                <div class="hero-topline">
+
+                    <span>THE PERSONAL JOURNAL</span>
+
+                    <span>CHAPTER 02 / EDUCATION</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ACADEMIC TIMELINE -->
+
+        <section class="education-timeline-section section-spacing">
+
+            <div class="container">
+
+                <div class="education-section-heading reveal">
+
+                    <div>
+
+                        <div class="editorial-label">
+
+                            <span class="label-line"></span>
+
+                            THROUGH THE YEARS
+
+                        </div>
+
+                        <h1 class="section-title">
+
+                            The Academic
+                            <em>Timeline.</em>
+
+                        </h1>
+
+                    </div>
+
+                    <p>
+                        Explore the three stages of
+                        Firhan's educational journey.
+                        Click on each stage to discover
+                        more information.
+                    </p>
+
+                </div>
+
+                <div class="education-timeline">
+
+                    <!-- PRIMARY SCHOOL -->
+
+                    <button class="education-timeline-card reveal"
+                        type="button"
+                        data-education="0"
+                        aria-haspopup="dialog"
+                        aria-controls="educationModal">
+
+                        <div class="education-timeline-number">
+                            01
+                        </div>
+
+                        <div class="education-timeline-year">
+
+                            <span>2013 — 2018</span>
+
+                            <small>THE BEGINNING</small>
+
+                        </div>
+
+                        <div class="education-timeline-details">
+
+                            <h3>
+                                Primary
+                                <em>School.</em>
+                            </h3>
+
+                            <p>
+                                SK Satria Jaya — the beginning
+                                of Firhan's formal educational
+                                journey from 2013 to 2018.
+                            </p>
+
+                        </div>
+
+                        <span class="education-timeline-arrow"
+                            aria-hidden="true">
+                            ↗
+                        </span>
+
+                    </button>
+
+                    <!-- SECONDARY SCHOOL -->
+
+                    <button class="education-timeline-card reveal"
+                        type="button"
+                        data-education="1"
+                        aria-haspopup="dialog"
+                        aria-controls="educationModal">
+
+                        <div class="education-timeline-number">
+                            02
+                        </div>
+
+                        <div class="education-timeline-year">
+
+                            <span>2019 — 2024</span>
+
+                            <small>THE DEVELOPMENT</small>
+
+                        </div>
+
+                        <div class="education-timeline-details">
+
+                            <h3>
+                                Secondary
+                                <em>School.</em>
+                            </h3>
+
+                            <p>
+                                SMK Matang Jaya — where Firhan
+                                continued his studies and
+                                achieved 3As, 4Bs, and 1C
+                                in his SPM examination.
+                            </p>
+
+                        </div>
+
+                        <span class="education-timeline-arrow"
+                            aria-hidden="true">
+                            ↗
+                        </span>
+
+                    </button>
+
+                    <!-- HIGHER EDUCATION -->
+
+                    <button class="education-timeline-card reveal"
+                        type="button"
+                        data-education="2"
+                        aria-haspopup="dialog"
+                        aria-controls="educationModal">
+
+                        <div class="education-timeline-number">
+                            03
+                        </div>
+
+                        <div class="education-timeline-year">
+
+                            <span>CURRENT</span>
+
+                            <small>THE NEXT STEP</small>
+
+                        </div>
+
+                        <div class="education-timeline-details">
+
+                            <h3>
+                                Higher
+                                <em>Education.</em>
+                            </h3>
+
+                            <p>
+                                Universiti Teknologi MARA —
+                                currently pursuing a Diploma
+                                in Information Management
+                                in Semester 5.
+                            </p>
+
+                        </div>
+
+                        <span class="education-timeline-arrow"
+                            aria-hidden="true">
+                            ↗
+                        </span>
+
+                    </button>
+
+                </div>
+
+                <p class="education-timeline-hint">
+                    ✳ CLICK ANY STAGE TO VIEW MORE DETAILS
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- ACADEMIC SUMMARY TABLE -->
+
+        <section class="education-summary-section"
+            aria-labelledby="educationSummaryTitle">
+
+            <div class="container">
+
+                <div class="education-section-heading reveal">
+
+                    <div>
+
+                        <div class="editorial-label">
+
+                            <span class="label-line"></span>
+
+                            THE ACADEMIC RECORD
+
+                        </div>
+
+                        <h2 class="section-title"
+                            id="educationSummaryTitle">
+
+                            Education
+                            <em>at a Glance.</em>
+
+                        </h2>
+
+                    </div>
+
+                    <p>
+                        A brief overview of Firhan's educational
+                        institutions, periods of study, and
+                        academic qualifications.
+                    </p>
+
+                </div>
+
+                <div class="education-summary-wrapper reveal">
+
+                    <div class="education-summary-top">
+
+                        <span>ACADEMIC PROFILE / 01</span>
+
+                        <span>THREE STAGES OF LEARNING</span>
+
+                    </div>
+
+                    <div class="education-summary-scroll"
+                        role="region"
+                        aria-label="Academic summary table"
+                        tabindex="0">
+
+                        <table class="education-summary-table">
+
+                            <caption>
+                                Summary of Firhan Adib's
+                                educational background.
+                            </caption>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">
+                                        Institution
+                                    </th>
+
+                                    <th scope="col">
+                                        Period
+                                    </th>
+
+                                    <th scope="col">
+                                        Education Level
+                                    </th>
+
+                                    <th scope="col">
+                                        Academic Details
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <!-- PRIMARY EDUCATION -->
+
+                                <tr>
+
+                                    <th scope="row">
+
+                                        <span class="education-table-stage">
+                                            STAGE 01
+                                        </span>
+
+                                        SK Satria Jaya
+
+                                    </th>
+
+                                    <td>
+                                        2013 — 2018
+                                    </td>
+
+                                    <td>
+                                        Primary Education
+                                    </td>
+
+                                    <td>
+                                        Completed primary school
+                                    </td>
+
+                                </tr>
+
+                                <!-- SECONDARY EDUCATION -->
+
+                                <tr>
+
+                                    <th scope="row">
+
+                                        <span class="education-table-stage">
+                                            STAGE 02
+                                        </span>
+
+                                        SMK Matang Jaya
+
+                                    </th>
+
+                                    <td>
+                                        2019 — 2024
+                                    </td>
+
+                                    <td>
+                                        Secondary Education
+                                    </td>
+
+                                    <td>
+                                        SPM: 3As, 4Bs, 1C
+                                    </td>
+
+                                </tr>
+
+                                <!-- HIGHER EDUCATION -->
+
+                                <tr>
+
+                                    <th scope="row">
+
+                                        <span class="education-table-stage">
+                                            STAGE 03
+                                        </span>
+
+                                        Universiti Teknologi MARA
+
+                                    </th>
+
+                                    <td>
+
+                                        <span class="education-table-current">
+                                            Current
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+                                        Diploma
+                                    </td>
+
+                                    <td>
+                                        Diploma in Information
+                                        Management — Semester 5
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p class="education-table-mobile-hint">
+                        ↔ Scroll horizontally to view the full table.
+                    </p>
+
+                    <div class="education-table-footer">
+
+                        <span>
+                            ✳ FIRHAN ADIB / ACADEMIC ARCHIVE
+                        </span>
+
+                        <span>
+                            RECORD NO. 01 / 2026
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- EDUCATION PHOTO GALLERY -->
+
+        <section class="education-memories-section section-spacing">
+
+            <div class="container">
+
+                <div class="education-section-heading reveal">
+
+                    <div>
+
+                        <div class="editorial-label">
+
+                            <span class="label-line"></span>
+
+                            THE PHOTO ARCHIVE
+
+                        </div>
+
+                        <h2 class="section-title">
+
+                            Through
+                            <em>the Years.</em>
+
+                        </h2>
+
+                    </div>
+
+                    <p>
+                        Three photographs representing
+                        Firhan's primary school,
+                        secondary school, and
+                        university education.
+                    </p>
+
+                </div>
+
+                <div class="education-memories-grid">
+
+                    <!-- PRIMARY SCHOOL PHOTO -->
+
+                    <figure class="education-memory-card reveal">
+
+                        <div class="education-memory-image">
+
+                            <img src="firhan4.jpg"
+                                alt="Firhan's primary school photograph at SK Satria Jaya"
+                                loading="lazy">
+
+                        </div>
+
+                        <figcaption>
+
+                            <span class="education-memory-number">
+                                FIG. 04 / THE EARLY YEARS
+                            </span>
+
+                            <h3>SK Satria Jaya</h3>
+
+                            <p>Primary School / 2013 — 2018</p>
+
+                        </figcaption>
+
+                    </figure>
+
+                    <!-- SECONDARY SCHOOL PHOTO -->
+
+                    <figure class="education-memory-card reveal">
+
+                        <div class="education-memory-image">
+
+                            <img src="firhan3.jpg"
+                                alt="Firhan's secondary school photograph at SMK Matang Jaya"
+                                loading="lazy">
+
+                        </div>
+
+                        <figcaption>
+
+                            <span class="education-memory-number">
+                                FIG. 05 / THE SCHOOL YEARS
+                            </span>
+
+                            <h3>SMK Matang Jaya</h3>
+
+                            <p>Secondary School / 2019 — 2024</p>
+
+                        </figcaption>
+
+                    </figure>
+
+                    <!-- UNIVERSITY PHOTO -->
+
+                    <figure class="education-memory-card reveal">
+
+                        <div class="education-memory-image">
+
+                            <img src="firhan5.jpg"
+                                alt="Firhan's university photograph at UiTM"
+                                loading="lazy">
+
+                        </div>
+
+                        <figcaption>
+
+                            <span class="education-memory-number">
+                                FIG. 06 / THE NEXT CHAPTER
+                            </span>
+
+                            <h3>Universiti Teknologi MARA</h3>
+
+                            <p>Diploma in Information Management</p>
+
+                        </figcaption>
+
+                    </figure>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- EDUCATION QUOTE -->
+
+        <section class="education-quote-section">
+
+            <div class="container education-quote-inner reveal">
+
+                <span class="education-quote-symbol"
+                    aria-hidden="true">
+                    “
+                </span>
+
+                <p>
+                    Every lesson learned becomes
+                    a part of the journey ahead.
+                </p>
+
+                <span class="education-quote-caption">
+                    REFLECTIONS ON LEARNING
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- NEXT CHAPTER -->
+
+        <section class="education-next-section section-spacing">
+
+            <div class="container education-next-inner reveal">
+
+                <div class="editorial-label centered-label">
+
+                    <span class="label-line"></span>
+
+                    CONTINUE THE JOURNAL
+
+                    <span class="label-line"></span>
+
+                </div>
+
+                <span class="education-next-number">
+                    CHAPTER 03
+                </span>
+
+                <h2>
+                    Every effort has
+                    <em>its own reward.</em>
+                </h2>
+
+                <p>
+                    Continue to the next chapter
+                    to discover Firhan's experiences,
+                    accomplishments, and achievements.
+                </p>
+
+                <a href="exp.html" class="editorial-button">
+
+                    Explore His Journey &amp; Milestones
+
+                    <span aria-hidden="true">↗</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+
+                    <a href="index.html" class="footer-logo">
+                        firhan<span>.</span>journal
+                    </a>
+
+                    <p>
+                        A personal journal documenting
+                        the life, journey, and memories
+                        of Firhan Adib Bin Mohamad.
+                    </p>
+
+                </div>
+
+                <nav class="footer-navigation"
+                    aria-label="Footer navigation">
+
+                    <span class="footer-heading">
+                        EXPLORE
+                    </span>
+
+                    <a href="index.html">Home</a>
+
+                    <a href="background.html">Background</a>
+
+                    <a href="edu.html" aria-current="page">
+                        Education
+                    </a>
+
+                    <a href="exp.html">
+                        Journey &amp; Milestones
+                    </a>
+
+                    <a href="gallery.html">Gallery</a>
+
+                </nav>
+
+                <div class="footer-note">
+
+                    <span class="footer-heading">
+                        A PERSONAL JOURNAL
+                    </span>
+
+                    <p>
+                        Every chapter tells a story.
+                        Every memory holds a meaning.
+                    </p>
+
+                    <span class="footer-edition">
+                        VOL. 01 / 2026
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <span>
+                    &copy; 2026 Firhan Adib. All rights reserved.
+                </span>
+
+                <span>
+                    MADE WITH PURPOSE &amp; CREATIVITY
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- EDUCATION INFORMATION MODAL -->
+
+    <div class="education-modal"
+        id="educationModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="educationModalTitle"
+        aria-describedby="educationModalDescription"
+        aria-hidden="true">
+
+        <div class="education-modal-content">
+
+            <div class="education-modal-header">
+
+                <span>
+                    THE PERSONAL JOURNAL / EDUCATION
+                </span>
+
+                <button class="education-modal-close"
+                    id="closeEducationModal"
+                    type="button"
+                    aria-label="Close education details">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+            <div class="education-modal-body">
+
+                <div class="education-modal-label">
+
+                    <span id="educationModalNumber">
+                        STAGE 01
+                    </span>
+
+                    <span id="educationModalYear">
+                        2013 — 2018
+                    </span>
+
+                </div>
+
+                <h2 id="educationModalTitle">
+                    SK Satria Jaya
+                </h2>
+
+                <div class="education-modal-image">
+
+                    <img id="educationModalImage"
+                        src="firhan4.jpg"
+                        alt="Firhan's primary school photograph">
+
+                </div>
+
+                <p id="educationModalDescription">
+                    Firhan attended SK Satria Jaya
+                    from 2013 to 2018.
+                </p>
+
+            </div>
+
+            <div class="education-modal-footer">
+                FIRHAN ADIB / ACADEMIC ARCHIVE
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- BACK TO TOP -->
+
+    <button class="back-to-top"
+        id="backToTop"
+        type="button"
+        aria-label="Back to top">
+
+        ↑
+
+    </button>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        /* MOBILE NAVIGATION */
+
+        const menuToggle =
+            document.getElementById("menuToggle");
+
+        const mainNav =
+            document.getElementById("mainNav");
+
+        function closeMenu() {
+
+            mainNav.classList.remove("open");
+
+            menuToggle.classList.remove("active");
+
+            menuToggle.setAttribute(
+                "aria-expanded", "false"
+            );
+
+            menuToggle.setAttribute(
+                "aria-label", "Open navigation menu"
+            );
+        }
+
+        menuToggle.addEventListener("click", () => {
+
+            const isOpen =
+                mainNav.classList.toggle("open");
+
+            menuToggle.classList.toggle(
+                "active", isOpen
+            );
+
+            menuToggle.setAttribute(
+                "aria-expanded", String(isOpen)
+            );
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen
+                    ? "Close navigation menu"
+                    : "Open navigation menu"
+            );
+        });
+
+        document.querySelectorAll(
+            ".main-nav a"
+        ).forEach(link => {
+
+            link.addEventListener(
+                "click", closeMenu
+            );
+        });
+
+        /* EDUCATION INFORMATION */
+
+        const educationData = [
+
+            {
+                number: "STAGE 01",
+
+                year: "2013 — 2018",
+
+                title: "SK Satria Jaya",
+
+                image: "firhan4.jpg",
+
+                description:
+                    "Firhan Adib Bin Mohamad began his formal education at SK Satria Jaya in 2013. He attended this primary school until 2018, completing six years of primary education before moving on to secondary school."
+            },
+
+            {
+                number: "STAGE 02",
+
+                year: "2019 — 2024",
+
+                title: "SMK Matang Jaya",
+
+                image: "firhan3.jpg",
+
+                description:
+                    "Firhan continued his secondary education at SMK Matang Jaya from 2019 to 2024. During this stage, he completed his Sijil Pelajaran Malaysia (SPM) examination and achieved 3As, 4Bs, and 1C."
+            },
+
+            {
+                number: "STAGE 03",
+
+                year: "CURRENT / SEMESTER 5",
+
+                title: "Universiti Teknologi MARA",
+
+                image: "firhan5.jpg",
+
+                description:
+                    "Firhan is currently pursuing a Diploma in Information Management at Universiti Teknologi MARA (UiTM). He is now in Semester 5 of his diploma programme, continuing his studies in the field of Information Management."
+            }
+
+        ];
+
+        /* EDUCATION MODAL */
+
+        const educationModal =
+            document.getElementById("educationModal");
+
+        const educationModalNumber =
+            document.getElementById("educationModalNumber");
+
+        const educationModalYear =
+            document.getElementById("educationModalYear");
+
+        const educationModalTitle =
+            document.getElementById("educationModalTitle");
+
+        const educationModalImage =
+            document.getElementById("educationModalImage");
+
+        const educationModalDescription =
+            document.getElementById("educationModalDescription");
+
+        const closeEducationModal =
+            document.getElementById("closeEducationModal");
+
+        const pageElements = document.querySelectorAll(
+            ".site-header, main, .site-footer, .education-skip-link, .back-to-top"
+        );
+
+        let previousFocus = null;
+
+        let previousOverflow = "";
+
+        function openEducation(index) {
+
+            const item = educationData[index];
+
+            if (!item) return;
+
+            previousFocus = document.activeElement;
+
+            previousOverflow = document.body.style.overflow;
+
+            educationModalNumber.textContent =
+                item.number;
+
+            educationModalYear.textContent =
+                item.year;
+
+            educationModalTitle.textContent =
+                item.title;
+
+            educationModalImage.src =
+                item.image;
+
+            educationModalImage.alt =
+                item.title + " photograph";
+
+            educationModalDescription.textContent =
+                item.description;
+
+            educationModal.classList.add("show");
+
+            educationModal.setAttribute(
+                "aria-hidden", "false"
+            );
+
+            document.body.style.overflow = "hidden";
+
+            closeEducationModal.focus();
+
+            pageElements.forEach(element => {
+                element.inert = true;
+            });
+        }
+
+        function closeEducation() {
+
+            if (!educationModal.classList.contains("show")) {
+                return;
+            }
+
+            pageElements.forEach(element => {
+                element.inert = false;
+            });
+
+            document.body.style.overflow = previousOverflow;
+
+            if (previousFocus) {
+                previousFocus.focus();
+            }
+
+            educationModal.classList.remove("show");
+
+            educationModal.setAttribute(
+                "aria-hidden", "true"
+            );
+        }
+
+        /* CLICKABLE TIMELINE */
+
+        document.querySelectorAll(
+            "[data-education]"
+        ).forEach(card => {
+
+            card.addEventListener("click", () => {
+
+                const index =
+                    Number(card.dataset.education);
+
+                openEducation(index);
+            });
+        });
+
+        /* CLOSE MODAL */
+
+        closeEducationModal.addEventListener(
+            "click", closeEducation
+        );
+
+        educationModal.addEventListener(
+            "click", event => {
+
+                if (event.target === educationModal) {
+                    closeEducation();
+                }
+            }
+        );
+
+        /* KEYBOARD ACCESSIBILITY */
+
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "Escape") {
+
+                if (educationModal.classList.contains("show")) {
+
+                    closeEducation();
+
+                } else if (mainNav.classList.contains("open")) {
+
+                    closeMenu();
+
+                    menuToggle.focus();
+                }
+            }
+
+            if (
+                event.key === "Tab" &&
+                educationModal.classList.contains("show")
+            ) {
+
+                event.preventDefault();
+
+                closeEducationModal.focus();
+            }
+        });
+
+        /* REDUCED MOTION PREFERENCE */
+
+        const reducedMotion =
+            window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+        /* BACK TO TOP */
+
+        const backToTop =
+            document.getElementById("backToTop");
+
+        function updateBackToTop() {
+
+            backToTop.classList.toggle(
+                "show",
+                window.scrollY > 350
+            );
+        }
+
+        window.addEventListener(
+            "scroll",
+            updateBackToTop,
+            { passive: true }
+        );
+
+        updateBackToTop();
+
+        backToTop.addEventListener("click", () => {
+
+            window.scrollTo({
+
+                top: 0,
+
+                behavior: reducedMotion
+                    ? "auto"
+                    : "smooth"
+
+            });
+        });
+
+        /* SCROLL REVEAL ANIMATIONS */
+
+        const revealElements =
+            document.querySelectorAll(".reveal");
+
+        if (
+            "IntersectionObserver" in window &&
+            !reducedMotion
+        ) {
+
+            const observer =
+                new IntersectionObserver(entries => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add(
+                                "visible"
+                            );
+
+                            observer.unobserve(
+                                entry.target
+                            );
+                        }
+                    });
+
+                }, {
+
+                    threshold: 0.08,
+
+                    rootMargin: "0px 0px 30px 0px"
+
+                });
+
+            revealElements.forEach(element => {
+
+                observer.observe(element);
+
+            });
+
+        } else {
+
+            revealElements.forEach(element => {
+
+                element.classList.add("visible");
+
+            });
+        }
+
+    </script>
+
+</body>
+</html>

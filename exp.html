@@ -1,0 +1,2605 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F6F1E7">
+
+    <title>Journey &amp; Milestones | Firhan Adib's Personal Journal</title>
+
+    <meta name="description" content="Explore Firhan Adib's industrial training, leadership achievements, community outreach and personal experiences.">
+
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* ==================================
+           ACCESSIBILITY
+        =================================== */
+
+        .journey-skip-link {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            z-index: 10000;
+            padding: 12px 20px;
+            background: #48553D;
+            color: #FFFCF6;
+            border: 2px solid #F6F1E7;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            transform: translateY(-200%);
+        }
+
+        .journey-skip-link:focus {
+            transform: translateY(0);
+        }
+
+        #mainContent,
+        #internship,
+        #achievements,
+        #communityOutreach,
+        #experiences {
+            scroll-margin-top: 100px;
+        }
+
+        .journey-page a:focus-visible,
+        .journey-page button:focus-visible,
+        .journal-dialog button:focus-visible {
+            outline: 2px solid #687454;
+            outline-offset: 5px;
+        }
+
+        /* ==================================
+           GENERAL PAGE STYLING
+        =================================== */
+
+        .journey-page {
+            background: var(--paper, #FFFCF6);
+        }
+
+        .journey-page section {
+            box-sizing: border-box;
+        }
+
+        .journal-section {
+            padding: 65px 0;
+        }
+
+        .journal-section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .journal-section-heading h2 {
+            margin: 16px 0 0;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(36px, 4.5vw, 62px);
+            font-weight: 500;
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+            color: #292C25;
+        }
+
+        .journal-section-heading h2 em {
+            color: #687454;
+            font-weight: 400;
+        }
+
+        .journal-section-heading > p {
+            max-width: 320px;
+            font-size: 13px;
+            line-height: 1.8;
+            color: #77766B;
+        }
+
+        .journal-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: #48553D;
+        }
+
+        .journal-label::before {
+            content: "";
+            display: block;
+            width: 28px;
+            height: 1px;
+            background: #687454;
+        }
+
+        .journal-small-text {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: #77766B;
+        }
+
+        .journal-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #687454;
+            color: #48553D;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 0.25s ease;
+        }
+
+        .journal-link:hover {
+            color: #B77B60;
+        }
+
+        /* ==================================
+           INDUSTRIAL TRAINING FEATURE
+        =================================== */
+
+        .internship-section {
+            padding: 28px 0 65px;
+            background: var(--cream, #F6F1E7);
+        }
+
+        .internship-topline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding-bottom: 20px;
+            margin-bottom: 38px;
+            border-bottom: 1px solid #D9D2C4;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            color: #77766B;
+        }
+
+        .internship-feature-grid {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            align-items: center;
+            gap: clamp(30px, 5vw, 70px);
+        }
+
+        .internship-content {
+            min-width: 0;
+        }
+
+        .internship-content h1 {
+            margin: 22px 0;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(42px, 5.5vw, 76px);
+            line-height: 1.08;
+            font-weight: 500;
+            letter-spacing: -2px;
+            color: #292C25;
+        }
+
+        .internship-content h1 em {
+            display: block;
+            font-weight: 400;
+            color: #687454;
+        }
+
+        .internship-subtitle {
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(22px, 2.5vw, 30px);
+            font-weight: 400;
+            color: #514638;
+        }
+
+        .internship-description {
+            font-size: 14px;
+            line-height: 1.9;
+            color: #77766B;
+        }
+
+        .internship-description + .internship-description {
+            margin-top: 14px;
+        }
+
+        .internship-record {
+            margin: 25px 0;
+            border-top: 1px solid #D9D2C4;
+        }
+
+        .internship-record-row {
+            display: grid;
+            grid-template-columns: 115px 1fr;
+            align-items: center;
+            gap: 15px;
+            padding: 13px 0;
+            border-bottom: 1px solid #D9D2C4;
+        }
+
+        .internship-record dt {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+            color: #48553D;
+        }
+
+        .internship-record dd {
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.6;
+            color: #514638;
+        }
+
+        .internship-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 22px;
+            margin-top: 25px;
+        }
+
+        /* ==================================
+           INTERNSHIP PHOTO COMPOSITION
+        =================================== */
+
+        .internship-visual {
+            position: relative;
+            min-width: 0;
+        }
+
+        .internship-main-photo {
+            position: relative;
+            margin: 0;
+            padding: 14px;
+            background: #FFFCF6;
+            border: 1px solid #D9D2C4;
+            box-shadow: 8px 8px 0 #E7DFD0;
+        }
+
+        .internship-photo-topline {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 3px 2px 12px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #77766B;
+        }
+
+        .journal-photo-button {
+            position: relative;
+            display: block;
+            width: 100%;
+            padding: 0;
+            overflow: hidden;
+            border: none;
+            background: #E8DFD0;
+            cursor: zoom-in;
+        }
+
+        .journal-photo-button img {
+            display: block;
+            width: 100%;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+
+        .journal-photo-button:hover img {
+            transform: scale(1.025);
+        }
+
+        .internship-main-photo img {
+            aspect-ratio: 4 / 3;
+        }
+
+        .journal-photo-expand {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 35px;
+            height: 35px;
+            background: #FFFCF6;
+            color: #48553D;
+            font-size: 18px;
+            transition: background 0.25s ease,
+                        color 0.25s ease;
+        }
+
+        .journal-photo-button:hover .journal-photo-expand {
+            background: #48553D;
+            color: #FFFCF6;
+        }
+
+        .internship-main-photo figcaption {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 14px 2px 3px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            color: #77766B;
+        }
+
+        .internship-stamp {
+            position: absolute;
+            right: -16px;
+            bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 90px;
+            height: 90px;
+            padding: 12px;
+            border: 4px solid #F6F1E7;
+            border-radius: 50%;
+            background: #48553D;
+            color: #FFFCF6;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 1.5;
+            letter-spacing: 1px;
+            text-align: center;
+            transform: rotate(9deg);
+            pointer-events: none;
+        }
+
+        .internship-photo-strip {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 22px;
+        }
+
+        .internship-small-photo {
+            margin: 0;
+            min-width: 0;
+            padding: 9px;
+            border: 1px solid #D9D2C4;
+            background: #FFFCF6;
+        }
+
+        .internship-small-photo img {
+            aspect-ratio: 16 / 10;
+        }
+
+        .internship-small-photo figcaption {
+            padding: 10px 2px 2px;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.7px;
+            color: #77766B;
+        }
+
+        /* ==================================
+           LEADERSHIP ACHIEVEMENT
+        =================================== */
+
+        .leadership-section {
+            padding: 45px 0;
+            background: #FFFCF6;
+            border-top: 1px solid #D9D2C4;
+        }
+
+        .leadership-panel {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .leadership-heading h2 {
+            margin: 15px 0;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(32px, 4vw, 54px);
+            line-height: 1.2;
+            font-weight: 500;
+            color: #292C25;
+        }
+
+        .leadership-heading h2 em {
+            display: block;
+            color: #687454;
+            font-weight: 400;
+        }
+
+        .leadership-heading p {
+            max-width: 350px;
+            font-size: 13px;
+            line-height: 1.8;
+            color: #77766B;
+        }
+
+        .leadership-card {
+            display: block;
+            width: 100%;
+            padding: 28px 32px;
+            border: 1px solid #D9D2C4;
+            background: #EDE5D7;
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.3s ease,
+                        background 0.3s ease,
+                        border-color 0.3s ease;
+        }
+
+        .leadership-card:hover {
+            transform: translateY(-4px);
+            background: #F6F1E7;
+            border-color: #687454;
+        }
+
+        .leadership-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 22px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            color: #48553D;
+        }
+
+        .leadership-card-symbol {
+            color: #B77B60;
+            font-size: 26px;
+        }
+
+        .leadership-card-title {
+            display: block;
+            margin-bottom: 12px;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(27px, 3.5vw, 42px);
+            line-height: 1.2;
+            font-weight: 500;
+            color: #292C25;
+        }
+
+        .leadership-card-title em {
+            color: #687454;
+            font-weight: 400;
+        }
+
+        .leadership-card-description {
+            display: block;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            line-height: 1.8;
+            color: #77766B;
+        }
+
+        .leadership-card-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding-top: 17px;
+            margin-top: 20px;
+            border-top: 1px solid #D9D2C4;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #48553D;
+        }
+
+        .leadership-card-arrow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 36px;
+            height: 36px;
+            border: 1px solid #BDB9A9;
+            border-radius: 50%;
+            font-size: 17px;
+        }
+
+        /* ==================================
+           COMMUNITY OUTREACH
+        =================================== */
+
+        .compact-outreach-section {
+            background: #EDE5D7;
+            border-top: 1px solid #D9D2C4;
+            border-bottom: 1px solid #D9D2C4;
+        }
+
+        .outreach-photo-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .outreach-photo-card {
+            min-width: 0;
+            margin: 0;
+            padding: 9px;
+            background: #FFFCF6;
+            border: 1px solid #D9D2C4;
+        }
+
+        .outreach-photo-card img {
+            aspect-ratio: 4 / 3;
+        }
+
+        .outreach-photo-caption {
+            padding: 14px 3px 5px;
+        }
+
+        .outreach-caption-label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #687454;
+        }
+
+        .outreach-caption-title {
+            display: block;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(16px, 1.7vw, 21px);
+            line-height: 1.3;
+            color: #292C25;
+        }
+
+        .outreach-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding-top: 22px;
+            margin-top: 24px;
+            border-top: 1px solid #D9D2C4;
+        }
+
+        /* ==================================
+           COMPACT EXPERIENCE CARDS
+        =================================== */
+
+        .compact-experiences-section {
+            background: #FFFCF6;
+        }
+
+        .compact-experience-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .compact-experience-card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            padding: 24px;
+            background: #F6F1E7;
+            border: 1px solid #D9D2C4;
+            transition: transform 0.3s ease,
+                        border-color 0.3s ease;
+        }
+
+        .compact-experience-card:nth-child(even) {
+            background: #EDE5D7;
+        }
+
+        .compact-experience-card:hover {
+            transform: translateY(-4px);
+            border-color: #687454;
+        }
+
+        .compact-experience-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .compact-experience-number {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #48553D;
+        }
+
+        .compact-experience-symbol {
+            font-size: 23px;
+            color: #B77B60;
+        }
+
+        .compact-experience-card h3 {
+            margin: 0 0 13px;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(22px, 2.5vw, 30px);
+            line-height: 1.2;
+            font-weight: 500;
+            color: #292C25;
+        }
+
+        .compact-experience-card h3 em {
+            color: #687454;
+            font-weight: 400;
+        }
+
+        .compact-experience-card p {
+            margin: 0 0 20px;
+            font-size: 12px;
+            line-height: 1.8;
+            color: #77766B;
+        }
+
+        .compact-experience-category {
+            display: block;
+            padding-top: 13px;
+            margin-top: auto;
+            border-top: 1px solid #D9D2C4;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.9px;
+            color: #48553D;
+        }
+
+        /* ==================================
+           COMPACT NEXT PAGE SECTION
+        =================================== */
+
+        .compact-next-section {
+            padding: 38px 0;
+            background: #48553D;
+            color: #FFFCF6;
+        }
+
+        .compact-next-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .compact-next-label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            color: #D9D2C4;
+        }
+
+        .compact-next-inner h2 {
+            margin: 0;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(26px, 3.5vw, 42px);
+            font-weight: 400;
+            line-height: 1.3;
+            color: #FFFCF6;
+        }
+
+        .compact-next-inner h2 em {
+            color: #E4C8AA;
+        }
+
+        .compact-next-button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+            flex-shrink: 0;
+            padding: 17px 24px;
+            background: #FFFCF6;
+            border: 1px solid #FFFCF6;
+            color: #48553D;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.25s ease,
+                        color 0.25s ease;
+        }
+
+        .compact-next-button:hover {
+            background: transparent;
+            color: #FFFCF6;
+        }
+
+        /* ==================================
+           SHARED PHOTO LIGHTBOX
+        =================================== */
+
+        .journal-dialog {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(30, 29, 24, 0.9);
+        }
+
+        .journal-dialog.show {
+            display: flex;
+        }
+
+        .journal-dialog-inner {
+            width: min(100%, 1000px);
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 20px;
+            background: #FFFCF6;
+        }
+
+        .journal-dialog-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding-bottom: 15px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            color: #48553D;
+        }
+
+        .journal-dialog-close {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            border: 1px solid #D9D2C4;
+            background: transparent;
+            color: #292C25;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .journal-dialog-close:hover {
+            background: #48553D;
+            color: #FFFCF6;
+        }
+
+        .journal-dialog-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #E8DFD0;
+        }
+
+        .journal-dialog-image img {
+            display: block;
+            max-width: 100%;
+            max-height: 65vh;
+            object-fit: contain;
+        }
+
+        .journal-dialog-caption {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding-top: 18px;
+        }
+
+        .journal-dialog-caption h2 {
+            margin: 6px 0 0;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(22px, 3vw, 32px);
+            font-weight: 500;
+            color: #292C25;
+        }
+
+        /* ==================================
+           LEADERSHIP POPUP
+        =================================== */
+
+        .leadership-dialog-inner {
+            width: min(100%, 650px);
+            padding: 25px;
+            border: 1px solid #D9D2C4;
+        }
+
+        .leadership-dialog-body {
+            padding: 30px 12px;
+            border-top: 1px solid #D9D2C4;
+        }
+
+        .leadership-dialog-body h2 {
+            margin: 18px 0;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(30px, 5vw, 45px);
+            line-height: 1.2;
+            font-weight: 500;
+            color: #292C25;
+        }
+
+        .leadership-dialog-body h2 em {
+            color: #687454;
+            font-weight: 400;
+        }
+
+        .leadership-dialog-body p {
+            font-size: 14px;
+            line-height: 1.9;
+            color: #77766B;
+        }
+
+        .leadership-dialog-body p + p {
+            margin-top: 14px;
+        }
+
+        .leadership-dialog-footer {
+            padding-top: 18px;
+            border-top: 1px solid #D9D2C4;
+        }
+
+        /* ==================================
+           RESPONSIVE DESIGN
+        =================================== */
+
+        @media (max-width: 1000px) {
+
+            .internship-feature-grid {
+                gap: 35px;
+            }
+
+            .outreach-photo-grid,
+            .compact-experience-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .compact-experience-card {
+                padding: 25px;
+            }
+
+        }
+
+        @media (max-width: 760px) {
+
+            .journal-section {
+                padding: 45px 0;
+            }
+
+            .internship-section {
+                padding: 22px 0 45px;
+            }
+
+            .internship-topline {
+                font-size: 8px;
+                letter-spacing: 0.8px;
+                margin-bottom: 28px;
+            }
+
+            .internship-feature-grid,
+            .leadership-panel {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .internship-content h1 {
+                letter-spacing: -1px;
+            }
+
+            .internship-visual {
+                margin-right: 8px;
+            }
+
+            .internship-stamp {
+                right: -10px;
+                width: 75px;
+                height: 75px;
+                font-size: 8px;
+            }
+
+            .journal-section-heading {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 14px;
+                margin-bottom: 25px;
+            }
+
+            .journal-section-heading > p {
+                max-width: 100%;
+            }
+
+            .leadership-section {
+                padding: 35px 0;
+            }
+
+            .leadership-card {
+                padding: 24px;
+            }
+
+            .compact-next-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 22px;
+            }
+
+            .journal-dialog {
+                padding: 12px;
+            }
+
+            .journal-dialog-inner {
+                padding: 12px;
+            }
+
+            .journal-dialog-header {
+                font-size: 8px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .internship-record-row {
+                grid-template-columns: 90px 1fr;
+                gap: 10px;
+            }
+
+            .internship-photo-strip {
+                gap: 10px;
+            }
+
+            .internship-main-photo {
+                padding: 10px;
+            }
+
+            .internship-main-photo figcaption {
+                font-size: 8px;
+            }
+
+            .internship-photo-topline {
+                font-size: 8px;
+            }
+
+            .outreach-photo-grid {
+                gap: 10px;
+            }
+
+            .outreach-photo-card {
+                padding: 6px;
+            }
+
+            .outreach-caption-label {
+                font-size: 8px;
+            }
+
+            .outreach-caption-title {
+                font-size: 16px;
+            }
+
+            .journal-photo-expand {
+                width: 27px;
+                height: 27px;
+                font-size: 14px;
+                top: 6px;
+                right: 6px;
+            }
+
+            .compact-experience-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .compact-experience-card {
+                padding: 20px;
+            }
+
+            .compact-experience-top {
+                margin-bottom: 14px;
+            }
+
+            .compact-experience-card p {
+                margin-bottom: 15px;
+            }
+
+            .journal-dialog-caption {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+        }
+
+        /* ==================================
+           REDUCED MOTION
+        =================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            .journey-page *,
+            .journey-page *::before,
+            .journey-page *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+
+        }
+
+    </style>
+
+    <noscript>
+        <style>
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+
+            @media (max-width: 760px) {
+                .site-header .main-nav {
+                    display: flex !important;
+                    position: static !important;
+                    flex-wrap: wrap;
+                    opacity: 1 !important;
+                    visibility: visible !important;
+                    transform: none !important;
+                }
+
+                .menu-toggle {
+                    display: none !important;
+                }
+            }
+        </style>
+    </noscript>
+
+</head>
+
+<body>
+
+    <!-- ACCESSIBILITY -->
+
+    <a href="#mainContent" class="journey-skip-link">
+        Skip to main content
+    </a>
+
+    <!-- ==================================
+         NAVIGATION
+    =================================== -->
+
+    <header class="site-header">
+
+        <div class="header-inner container">
+
+            <a href="index.html" class="site-logo">
+                firhan<span class="logo-dot">.</span>journal
+            </a>
+
+            <nav class="main-nav" id="mainNav"
+                aria-label="Main navigation">
+
+                <a href="index.html" class="nav-link">
+                    Home
+                </a>
+
+                <a href="background.html" class="nav-link">
+                    Background
+                </a>
+
+                <a href="edu.html" class="nav-link">
+                    Education
+                </a>
+
+                <a href="exp.html" class="nav-link active"
+                    aria-current="page">
+                    Journey &amp; Milestones
+                </a>
+
+                <a href="gallery.html" class="nav-link">
+                    Gallery
+                </a>
+
+            </nav>
+
+            <button class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-controls="mainNav"
+                aria-expanded="false">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <main id="mainContent" class="journey-page" tabindex="-1">
+
+        <!-- ==================================
+             INDUSTRIAL TRAINING
+        =================================== -->
+
+        <section class="internship-section"
+            id="internship"
+            aria-labelledby="internshipTitle">
+
+            <div class="container">
+
+                <div class="internship-topline">
+
+                    <span>THE PERSONAL JOURNAL</span>
+
+                    <span>
+                        CHAPTER 03 / JOURNEY &amp; MILESTONES
+                    </span>
+
+                </div>
+
+                <div class="internship-feature-grid">
+
+                    <!-- INTERNSHIP INFORMATION -->
+
+                    <div class="internship-content reveal">
+
+                        <div class="journal-label">
+                            A Significant Milestone
+                        </div>
+
+                        <h1 id="internshipTitle">
+                            Beyond the
+                            <em>Classroom.</em>
+                        </h1>
+
+                        <h2 class="internship-subtitle">
+                            Industrial Training at
+                            Pustaka Negeri Sarawak.
+                        </h2>
+
+                        <p class="internship-description">
+                            As part of his Diploma in Information
+                            Management, Firhan completed his
+                            industrial training at Pustaka Negeri
+                            Sarawak, marking an important milestone
+                            in his academic journey.
+                        </p>
+
+                        <p class="internship-description">
+                            His internship provided an opportunity
+                            to gain practical experience in a
+                            professional environment and connect
+                            his academic studies with the
+                            working world.
+                        </p>
+
+                        <dl class="internship-record">
+
+                            <div class="internship-record-row">
+
+                                <dt>Organisation</dt>
+
+                                <dd>Pustaka Negeri Sarawak</dd>
+
+                            </div>
+
+                            <div class="internship-record-row">
+
+                                <dt>Programme</dt>
+
+                                <dd>
+                                    Diploma in Information Management
+                                </dd>
+
+                            </div>
+
+                            <div class="internship-record-row">
+
+                                <dt>Experience</dt>
+
+                                <dd>Industrial Training</dd>
+
+                            </div>
+
+                            <div class="internship-record-row">
+
+                                <dt>Institution</dt>
+
+                                <dd>Universiti Teknologi MARA</dd>
+
+                            </div>
+
+                        </dl>
+
+                        <div class="internship-actions">
+
+                            <a href="gallery.html#photoArchive"
+                                class="editorial-button">
+
+                                View More Photos
+
+                                <span aria-hidden="true">↗</span>
+
+                            </a>
+
+                            <a href="#achievements"
+                                class="journal-link">
+
+                                Leadership Milestone
+
+                                <span aria-hidden="true">↓</span>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <!-- INTERNSHIP PHOTOGRAPHS -->
+
+                    <div class="internship-visual reveal">
+
+                        <figure class="internship-main-photo">
+
+                            <div class="internship-photo-topline">
+
+                                <span>FIG. 01 — INDUSTRIAL TRAINING</span>
+
+                                <span>PERSONAL ARCHIVE</span>
+
+                            </div>
+
+                            <button class="journal-photo-button"
+                                type="button"
+                                data-title="Industrial Training"
+                                data-category="PUSTAKA NEGERI SARAWAK"
+                                data-number="FIG. 01"
+                                aria-label="Enlarge internship photograph one"
+                                aria-haspopup="dialog"
+                                aria-controls="photoLightbox">
+
+                                <img src="firhan17.jpeg"
+                                    alt="Photograph from Firhan's internship at Pustaka Negeri Sarawak"
+                                    fetchpriority="high">
+
+                                <span class="journal-photo-expand"
+                                    aria-hidden="true">
+                                    ↗
+                                </span>
+
+                            </button>
+
+                            <figcaption>
+
+                                <span>FIRHAN ADIB / INTERNSHIP</span>
+
+                                <span>PUSTAKA NEGERI SARAWAK</span>
+
+                            </figcaption>
+
+                            <span class="internship-stamp"
+                                aria-hidden="true">
+
+                                PRACTICAL
+                                <br>
+                                EXPERIENCE
+                                <br>
+                                ✳
+
+                            </span>
+
+                        </figure>
+
+                        <div class="internship-photo-strip">
+
+                            <figure class="internship-small-photo">
+
+                                <button class="journal-photo-button"
+                                    type="button"
+                                    data-title="Internship Memories"
+                                    data-category="PUSTAKA NEGERI SARAWAK"
+                                    data-number="FIG. 02"
+                                    aria-label="Enlarge internship photograph two"
+                                    aria-haspopup="dialog"
+                                    aria-controls="photoLightbox">
+
+                                    <img src="firhan18.jpeg"
+                                        alt="A photograph from Firhan's industrial training"
+                                        loading="lazy">
+
+                                    <span class="journal-photo-expand"
+                                        aria-hidden="true">
+                                        ↗
+                                    </span>
+
+                                </button>
+
+                                <figcaption>
+                                    FIG. 02 / INTERNSHIP MEMORIES
+                                </figcaption>
+
+                            </figure>
+
+                            <figure class="internship-small-photo">
+
+                                <button class="journal-photo-button"
+                                    type="button"
+                                    data-title="Practical Experience"
+                                    data-category="PUSTAKA NEGERI SARAWAK"
+                                    data-number="FIG. 03"
+                                    aria-label="Enlarge internship photograph three"
+                                    aria-haspopup="dialog"
+                                    aria-controls="photoLightbox">
+
+                                    <img src="firhan19.jpeg"
+                                        alt="Another photograph from Firhan's internship"
+                                        loading="lazy">
+
+                                    <span class="journal-photo-expand"
+                                        aria-hidden="true">
+                                        ↗
+                                    </span>
+
+                                </button>
+
+                                <figcaption>
+                                    FIG. 03 / PRACTICAL EXPERIENCE
+                                </figcaption>
+
+                            </figure>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================
+             LEADERSHIP ACHIEVEMENT
+        =================================== -->
+
+        <section class="leadership-section"
+            id="achievements"
+            aria-labelledby="leadershipTitle">
+
+            <div class="container leadership-panel">
+
+                <div class="leadership-heading reveal">
+
+                    <div class="journal-label">
+                        Leadership &amp; Responsibility
+                    </div>
+
+                    <h2 id="leadershipTitle">
+                        Taking the
+                        <em>Lead.</em>
+                    </h2>
+
+                    <p>
+                        A meaningful achievement that reflects
+                        Firhan's willingness to take on
+                        responsibilities beyond his studies.
+                    </p>
+
+                </div>
+
+                <button class="leadership-card reveal"
+                    id="openLeadership"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-controls="leadershipModal">
+
+                    <span class="leadership-card-top">
+
+                        <span>01 / LEADERSHIP MILESTONE</span>
+
+                        <span class="leadership-card-symbol"
+                            aria-hidden="true">
+                            ✳
+                        </span>
+
+                    </span>
+
+                    <span class="leadership-card-title">
+
+                        Education Camp
+                        <em>Project Leader.</em>
+
+                    </span>
+
+                    <span class="leadership-card-description">
+
+                        Appointed as a project leader for an
+                        Education Camp at Pustaka Negeri Sarawak.
+
+                    </span>
+
+                    <span class="leadership-card-bottom">
+
+                        <span>VIEW ACHIEVEMENT DETAILS</span>
+
+                        <span class="leadership-card-arrow"
+                            aria-hidden="true">
+                            ↗
+                        </span>
+
+                    </span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================
+             COMMUNITY OUTREACH
+        =================================== -->
+
+        <section class="journal-section compact-outreach-section"
+            id="communityOutreach"
+            aria-labelledby="outreachTitle">
+
+            <div class="container">
+
+                <div class="journal-section-heading reveal">
+
+                    <div>
+
+                        <div class="journal-label">
+                            Community Involvement
+                        </div>
+
+                        <h2 id="outreachTitle">
+
+                            Giving
+                            <em>Back.</em>
+
+                        </h2>
+
+                    </div>
+
+                    <p>
+                        Firhan's participation in a community
+                        outreach programme at Little Caliphs
+                        Kota Samarahan.
+                    </p>
+
+                </div>
+
+                <div class="outreach-photo-grid">
+
+                    <!-- OUTREACH PHOTO 01 -->
+
+                    <figure class="outreach-photo-card reveal">
+
+                        <button class="journal-photo-button"
+                            type="button"
+                            data-title="Beyond the Classroom"
+                            data-category="LITTLE CALIPHS KOTA SAMARAHAN"
+                            data-number="FIG. 04"
+                            aria-label="Enlarge outreach photograph one"
+                            aria-haspopup="dialog"
+                            aria-controls="photoLightbox">
+
+                            <img src="firhan9.jpg"
+                                alt="Photograph from the Little Caliphs Kota Samarahan outreach programme"
+                                loading="lazy">
+
+                            <span class="journal-photo-expand"
+                                aria-hidden="true">
+                                ↗
+                            </span>
+
+                        </button>
+
+                        <figcaption class="outreach-photo-caption">
+
+                            <span class="outreach-caption-label">
+                                OUTREACH / 01
+                            </span>
+
+                            <span class="outreach-caption-title">
+                                Beyond the Classroom
+                            </span>
+
+                        </figcaption>
+
+                    </figure>
+
+                    <!-- OUTREACH PHOTO 02 -->
+
+                    <figure class="outreach-photo-card reveal">
+
+                        <button class="journal-photo-button"
+                            type="button"
+                            data-title="Little Caliphs Memories"
+                            data-category="LITTLE CALIPHS KOTA SAMARAHAN"
+                            data-number="FIG. 05"
+                            aria-label="Enlarge outreach photograph two"
+                            aria-haspopup="dialog"
+                            aria-controls="photoLightbox">
+
+                            <img src="firhan10.jpg"
+                                alt="A memory from the Little Caliphs outreach programme"
+                                loading="lazy">
+
+                            <span class="journal-photo-expand"
+                                aria-hidden="true">
+                                ↗
+                            </span>
+
+                        </button>
+
+                        <figcaption class="outreach-photo-caption">
+
+                            <span class="outreach-caption-label">
+                                OUTREACH / 02
+                            </span>
+
+                            <span class="outreach-caption-title">
+                                Little Caliphs Memories
+                            </span>
+
+                        </figcaption>
+
+                    </figure>
+
+                    <!-- OUTREACH PHOTO 03 -->
+
+                    <figure class="outreach-photo-card reveal">
+
+                        <button class="journal-photo-button"
+                            type="button"
+                            data-title="Meaningful Experiences"
+                            data-category="LITTLE CALIPHS KOTA SAMARAHAN"
+                            data-number="FIG. 06"
+                            aria-label="Enlarge outreach photograph three"
+                            aria-haspopup="dialog"
+                            aria-controls="photoLightbox">
+
+                            <img src="firhan11.jpg"
+                                alt="Another moment from the Little Caliphs outreach programme"
+                                loading="lazy">
+
+                            <span class="journal-photo-expand"
+                                aria-hidden="true">
+                                ↗
+                            </span>
+
+                        </button>
+
+                        <figcaption class="outreach-photo-caption">
+
+                            <span class="outreach-caption-label">
+                                OUTREACH / 03
+                            </span>
+
+                            <span class="outreach-caption-title">
+                                Meaningful Experiences
+                            </span>
+
+                        </figcaption>
+
+                    </figure>
+
+                    <!-- OUTREACH PHOTO 04 -->
+
+                    <figure class="outreach-photo-card reveal">
+
+                        <button class="journal-photo-button"
+                            type="button"
+                            data-title="A Day to Remember"
+                            data-category="LITTLE CALIPHS KOTA SAMARAHAN"
+                            data-number="FIG. 07"
+                            aria-label="Enlarge outreach photograph four"
+                            aria-haspopup="dialog"
+                            aria-controls="photoLightbox">
+
+                            <img src="firhan12.jpg"
+                                alt="A photograph documenting the Little Caliphs outreach programme"
+                                loading="lazy">
+
+                            <span class="journal-photo-expand"
+                                aria-hidden="true">
+                                ↗
+                            </span>
+
+                        </button>
+
+                        <figcaption class="outreach-photo-caption">
+
+                            <span class="outreach-caption-label">
+                                OUTREACH / 04
+                            </span>
+
+                            <span class="outreach-caption-title">
+                                A Day to Remember
+                            </span>
+
+                        </figcaption>
+
+                    </figure>
+
+                </div>
+
+                <div class="outreach-bottom reveal">
+
+                    <span class="journal-small-text">
+
+                        ✳ LITTLE CALIPHS / KOTA SAMARAHAN
+
+                    </span>
+
+                    <a href="gallery.html#photoArchive"
+                        class="journal-link">
+
+                        Explore the Photo Archive
+
+                        <span aria-hidden="true">↗</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================
+             OTHER EXPERIENCES
+        =================================== -->
+
+        <section class="journal-section compact-experiences-section"
+            id="experiences"
+            aria-labelledby="experiencesTitle">
+
+            <div class="container">
+
+                <div class="journal-section-heading reveal">
+
+                    <div>
+
+                        <div class="journal-label">
+                            Personal Experiences
+                        </div>
+
+                        <h2 id="experiencesTitle">
+
+                            Moments
+                            <em>That Matter.</em>
+
+                        </h2>
+
+                    </div>
+
+                    <p>
+                        Volunteering activities and memorable
+                        occasions from Firhan's personal life.
+                    </p>
+
+                </div>
+
+                <!-- HTML ORDERED LIST -->
+
+                <ol class="compact-experience-grid" role="list">
+
+                    <!-- EXPERIENCE 01 -->
+
+                    <li class="compact-experience-card reveal">
+
+                        <div class="compact-experience-top">
+
+                            <span class="compact-experience-number">
+                                01 / 04
+                            </span>
+
+                            <span class="compact-experience-symbol"
+                                aria-hidden="true">
+                                ✦
+                            </span>
+
+                        </div>
+
+                        <h3>
+
+                            SUKMA
+                            <em>Volunteer.</em>
+
+                        </h3>
+
+                        <p>
+                            Participated as a volunteer during
+                            SUKMA 2024, a national sporting event.
+                        </p>
+
+                        <span class="compact-experience-category">
+
+                            VOLUNTEERING /
+                            <time datetime="2024">2024</time>
+
+                        </span>
+
+                    </li>
+
+                    <!-- EXPERIENCE 02 -->
+
+                    <li class="compact-experience-card reveal">
+
+                        <div class="compact-experience-top">
+
+                            <span class="compact-experience-number">
+                                02 / 04
+                            </span>
+
+                            <span class="compact-experience-symbol"
+                                aria-hidden="true">
+                                ✳
+                            </span>
+
+                        </div>
+
+                        <h3>
+
+                            HGD113
+                            <em>Programme.</em>
+
+                        </h3>
+
+                        <p>
+                            Took part as a volunteer in an
+                            HGD113 programme, gaining experience
+                            through organised activities.
+                        </p>
+
+                        <span class="compact-experience-category">
+
+                            VOLUNTEERING / HGD113
+
+                        </span>
+
+                    </li>
+
+                    <!-- EXPERIENCE 03 -->
+
+                    <li class="compact-experience-card reveal">
+
+                        <div class="compact-experience-top">
+
+                            <span class="compact-experience-number">
+                                03 / 04
+                            </span>
+
+                            <span class="compact-experience-symbol"
+                                aria-hidden="true">
+                                ✧
+                            </span>
+
+                        </div>
+
+                        <h3>
+
+                            Celebrating
+                            <em>Together.</em>
+
+                        </h3>
+
+                        <p>
+                            Celebrating Hari Raya with his family
+                            and spending meaningful time together.
+                        </p>
+
+                        <span class="compact-experience-category">
+
+                            FAMILY MEMORIES / HARI RAYA
+
+                        </span>
+
+                    </li>
+
+                    <!-- EXPERIENCE 04 -->
+
+                    <li class="compact-experience-card reveal">
+
+                        <div class="compact-experience-top">
+
+                            <span class="compact-experience-number">
+                                04 / 04
+                            </span>
+
+                            <span class="compact-experience-symbol"
+                                aria-hidden="true">
+                                ✦
+                            </span>
+
+                        </div>
+
+                        <h3>
+
+                            A Family
+                            <em>Getaway.</em>
+
+                        </h3>
+
+                        <p>
+                            A memorable family trip to
+                            Genting Highlands Resort.
+                        </p>
+
+                        <span class="compact-experience-category">
+
+                            FAMILY TRIP / GENTING HIGHLANDS
+
+                        </span>
+
+                    </li>
+
+                </ol>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================
+             NEXT PAGE
+        =================================== -->
+
+        <section class="compact-next-section">
+
+            <div class="container compact-next-inner reveal">
+
+                <div>
+
+                    <span class="compact-next-label">
+
+                        CHAPTER 04 / THE GALLERY
+
+                    </span>
+
+                    <h2>
+
+                        Explore the
+                        <em>Photo Collection.</em>
+
+                    </h2>
+
+                </div>
+
+                <a href="gallery.html"
+                    class="compact-next-button">
+
+                    Visit the Gallery
+
+                    <span aria-hidden="true">↗</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==================================
+         FOOTER
+    =================================== -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+
+                    <a href="index.html" class="footer-logo">
+
+                        firhan<span>.</span>journal
+
+                    </a>
+
+                    <p>
+                        A personal journal documenting
+                        the life, journey, and memories
+                        of Firhan Adib Bin Mohamad.
+                    </p>
+
+                </div>
+
+                <nav class="footer-navigation"
+                    aria-label="Footer navigation">
+
+                    <span class="footer-heading">
+                        EXPLORE
+                    </span>
+
+                    <a href="index.html">Home</a>
+
+                    <a href="background.html">Background</a>
+
+                    <a href="edu.html">Education</a>
+
+                    <a href="exp.html" aria-current="page">
+                        Journey &amp; Milestones
+                    </a>
+
+                    <a href="gallery.html">Gallery</a>
+
+                </nav>
+
+                <div class="footer-note">
+
+                    <span class="footer-heading">
+
+                        A PERSONAL JOURNAL
+
+                    </span>
+
+                    <p>
+                        Every chapter tells a story.
+                        Every memory holds a meaning.
+                    </p>
+
+                    <span class="footer-edition">
+
+                        VOL. 01 / 2026
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <span>
+
+                    &copy; 2026 Firhan Adib. All rights reserved.
+
+                </span>
+
+                <span>
+
+                    MADE WITH PURPOSE &amp; CREATIVITY
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- ==================================
+         PHOTO LIGHTBOX
+    =================================== -->
+
+    <div class="journal-dialog"
+        id="photoLightbox"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="lightboxTitle"
+        aria-hidden="true">
+
+        <div class="journal-dialog-inner">
+
+            <div class="journal-dialog-header">
+
+                <span>
+
+                    THE PERSONAL JOURNAL / PHOTO ARCHIVE
+
+                </span>
+
+                <button class="journal-dialog-close"
+                    id="closePhotoLightbox"
+                    type="button"
+                    aria-label="Close photograph">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+            <div class="journal-dialog-image">
+
+                <img id="lightboxImage"
+                    src="firhan17.jpeg"
+                    alt="Selected photograph">
+
+            </div>
+
+            <div class="journal-dialog-caption">
+
+                <div>
+
+                    <span class="journal-small-text"
+                        id="lightboxCategory">
+
+                        PUSTAKA NEGERI SARAWAK
+
+                    </span>
+
+                    <h2 id="lightboxTitle">
+
+                        Industrial Training
+
+                    </h2>
+
+                </div>
+
+                <span class="journal-small-text"
+                    id="lightboxNumber">
+
+                    FIG. 01
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ==================================
+         LEADERSHIP POPUP
+    =================================== -->
+
+    <div class="journal-dialog"
+        id="leadershipModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="leadershipModalTitle"
+        aria-describedby="leadershipModalDescription"
+        aria-hidden="true">
+
+        <div class="journal-dialog-inner leadership-dialog-inner">
+
+            <div class="journal-dialog-header">
+
+                <span>
+
+                    THE PERSONAL JOURNAL / ACHIEVEMENTS
+
+                </span>
+
+                <button class="journal-dialog-close"
+                    id="closeLeadership"
+                    type="button"
+                    aria-label="Close achievement details">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+            <div class="leadership-dialog-body">
+
+                <div class="journal-label">
+
+                    Leadership Experience
+
+                </div>
+
+                <h2 id="leadershipModalTitle">
+
+                    Education Camp
+                    <em>Project Leader.</em>
+
+                </h2>
+
+                <div id="leadershipModalDescription">
+
+                    <p>
+                        Firhan was appointed as a project
+                        leader for an Education Camp at
+                        Pustaka Negeri Sarawak.
+                    </p>
+
+                    <p>
+                        This appointment represents an
+                        important leadership milestone
+                        in his personal and professional
+                        development, providing an opportunity
+                        to take on greater responsibilities.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="leadership-dialog-footer">
+
+                <span class="journal-small-text">
+
+                    FIRHAN ADIB / PERSONAL MILESTONES
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ==================================
+         BACK TO TOP
+    =================================== -->
+
+    <button class="back-to-top"
+        id="backToTop"
+        type="button"
+        aria-label="Back to top"
+        aria-hidden="true"
+        tabindex="-1">
+
+        ↑
+
+    </button>
+
+    <!-- ==================================
+         JAVASCRIPT
+    =================================== -->
+
+    <script>
+
+        /* ==================================
+           MOBILE NAVIGATION
+        =================================== */
+
+        const menuToggle =
+            document.getElementById("menuToggle");
+
+        const mainNav =
+            document.getElementById("mainNav");
+
+        function closeMenu() {
+
+            mainNav.classList.remove("open");
+
+            menuToggle.classList.remove("active");
+
+            menuToggle.setAttribute(
+                "aria-expanded", "false"
+            );
+
+            menuToggle.setAttribute(
+                "aria-label", "Open navigation menu"
+            );
+
+        }
+
+        menuToggle.addEventListener("click", () => {
+
+            const isOpen =
+                mainNav.classList.toggle("open");
+
+            menuToggle.classList.toggle("active", isOpen);
+
+            menuToggle.setAttribute(
+                "aria-expanded", String(isOpen)
+            );
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen
+                    ? "Close navigation menu"
+                    : "Open navigation menu"
+            );
+
+        });
+
+        document.querySelectorAll(".main-nav a")
+            .forEach(link => {
+
+                link.addEventListener("click", closeMenu);
+
+            });
+
+        document.addEventListener("click", event => {
+
+            if (
+                !mainNav.contains(event.target) &&
+                !menuToggle.contains(event.target)
+            ) {
+
+                closeMenu();
+
+            }
+
+        });
+
+        /* ==================================
+           SHARED MODAL ACCESSIBILITY
+        =================================== */
+
+        const pageElements =
+            document.querySelectorAll(
+                ".site-header, main, .site-footer, .journey-skip-link, .back-to-top"
+            );
+
+        let activeModal = null;
+        let activeCloseButton = null;
+        let previousFocus = null;
+        let previousOverflow = "";
+
+        function openModal(modal, closeButton, trigger) {
+
+            if (activeModal) {
+                return;
+            }
+
+            previousFocus = trigger;
+
+            previousOverflow =
+                document.body.style.overflow;
+
+            activeModal = modal;
+
+            activeCloseButton = closeButton;
+
+            modal.classList.add("show");
+
+            modal.setAttribute("aria-hidden", "false");
+
+            document.body.style.overflow = "hidden";
+
+            closeButton.focus();
+
+            pageElements.forEach(element => {
+
+                element.inert = true;
+
+            });
+
+        }
+
+        function closeModal() {
+
+            if (!activeModal) {
+                return;
+            }
+
+            const modalToClose = activeModal;
+
+            pageElements.forEach(element => {
+
+                element.inert = false;
+
+            });
+
+            document.body.style.overflow =
+                previousOverflow;
+
+            activeModal = null;
+
+            activeCloseButton = null;
+
+            if (previousFocus) {
+
+                previousFocus.focus({
+                    preventScroll: true
+                });
+
+            }
+
+            modalToClose.classList.remove("show");
+
+            modalToClose.setAttribute(
+                "aria-hidden", "true"
+            );
+
+            previousFocus = null;
+
+        }
+
+        /* ==================================
+           PHOTO LIGHTBOX
+        =================================== */
+
+        const photoLightbox =
+            document.getElementById("photoLightbox");
+
+        const closePhotoLightbox =
+            document.getElementById("closePhotoLightbox");
+
+        const lightboxImage =
+            document.getElementById("lightboxImage");
+
+        const lightboxTitle =
+            document.getElementById("lightboxTitle");
+
+        const lightboxCategory =
+            document.getElementById("lightboxCategory");
+
+        const lightboxNumber =
+            document.getElementById("lightboxNumber");
+
+        const photoButtons =
+            document.querySelectorAll(
+                ".journal-photo-button"
+            );
+
+        photoButtons.forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const selectedImage =
+                    button.querySelector("img");
+
+                lightboxImage.src =
+                    selectedImage.getAttribute("src");
+
+                lightboxImage.alt =
+                    selectedImage.alt;
+
+                lightboxTitle.textContent =
+                    button.dataset.title;
+
+                lightboxCategory.textContent =
+                    button.dataset.category;
+
+                lightboxNumber.textContent =
+                    button.dataset.number;
+
+                openModal(
+                    photoLightbox,
+                    closePhotoLightbox,
+                    button
+                );
+
+            });
+
+        });
+
+        closePhotoLightbox.addEventListener(
+            "click", closeModal
+        );
+
+        photoLightbox.addEventListener("click", event => {
+
+            if (event.target === photoLightbox) {
+
+                closeModal();
+
+            }
+
+        });
+
+        /* ==================================
+           LEADERSHIP POPUP
+        =================================== */
+
+        const leadershipModal =
+            document.getElementById("leadershipModal");
+
+        const openLeadership =
+            document.getElementById("openLeadership");
+
+        const closeLeadership =
+            document.getElementById("closeLeadership");
+
+        openLeadership.addEventListener("click", () => {
+
+            openModal(
+                leadershipModal,
+                closeLeadership,
+                openLeadership
+            );
+
+        });
+
+        closeLeadership.addEventListener(
+            "click", closeModal
+        );
+
+        leadershipModal.addEventListener("click", event => {
+
+            if (event.target === leadershipModal) {
+
+                closeModal();
+
+            }
+
+        });
+
+        /* ==================================
+           KEYBOARD ACCESSIBILITY
+        =================================== */
+
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "Escape") {
+
+                if (activeModal) {
+
+                    closeModal();
+
+                } else if (
+                    mainNav.classList.contains("open")
+                ) {
+
+                    closeMenu();
+
+                    menuToggle.focus();
+
+                }
+
+            }
+
+            if (
+                event.key === "Tab" &&
+                activeModal &&
+                activeCloseButton
+            ) {
+
+                event.preventDefault();
+
+                activeCloseButton.focus();
+
+            }
+
+        });
+
+        /* ==================================
+           REDUCED MOTION PREFERENCE
+        =================================== */
+
+        const reducedMotion =
+            window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+        /* ==================================
+           BACK TO TOP
+        =================================== */
+
+        const backToTop =
+            document.getElementById("backToTop");
+
+        function updateBackToTop() {
+
+            const isVisible = window.scrollY > 350;
+
+            backToTop.classList.toggle(
+                "show", isVisible
+            );
+
+            backToTop.tabIndex =
+                isVisible ? 0 : -1;
+
+            backToTop.setAttribute(
+                "aria-hidden", String(!isVisible)
+            );
+
+        }
+
+        window.addEventListener(
+            "scroll",
+            updateBackToTop,
+            { passive: true }
+        );
+
+        updateBackToTop();
+
+        backToTop.addEventListener("click", () => {
+
+            document.getElementById("mainContent")
+                .focus({ preventScroll: true });
+
+            window.scrollTo({
+
+                top: 0,
+
+                behavior: reducedMotion
+                    ? "auto"
+                    : "smooth"
+
+            });
+
+        });
+
+        /* ==================================
+           SCROLL REVEAL ANIMATIONS
+        =================================== */
+
+        const revealElements =
+            document.querySelectorAll(".reveal");
+
+        if (
+            "IntersectionObserver" in window &&
+            !reducedMotion
+        ) {
+
+            const observer =
+                new IntersectionObserver(entries => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add(
+                                "visible"
+                            );
+
+                            observer.unobserve(
+                                entry.target
+                            );
+
+                        }
+
+                    });
+
+                }, {
+
+                    threshold: 0.08,
+
+                    rootMargin: "0px 0px 30px 0px"
+
+                });
+
+            revealElements.forEach(element => {
+
+                observer.observe(element);
+
+            });
+
+        } else {
+
+            revealElements.forEach(element => {
+
+                element.classList.add("visible");
+
+            });
+
+        }
+
+        document.addEventListener("focusin", event => {
+
+            const revealParent =
+                event.target.closest(".reveal");
+
+            if (revealParent) {
+
+                revealParent.classList.add("visible");
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

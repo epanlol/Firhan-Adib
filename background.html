@@ -1,0 +1,3258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F6F1E7">
+
+    <title>Background | Firhan Adib's Personal Journal</title>
+
+    <meta name="description" content="Discover Firhan Adib's personal background, family, friendships, personality, interests and future ambitions.">
+
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* ==================================
+           ACCESSIBILITY
+        =================================== */
+
+        .skip-link {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            z-index: 10000;
+            padding: 12px 20px;
+            background: var(--olive-dark);
+            color: var(--paper);
+            border: 2px solid var(--paper);
+            font-size: 13px;
+            font-weight: 700;
+            transform: translateY(-200%);
+            transition: transform 0.2s ease;
+        }
+
+        .skip-link:focus {
+            transform: translateY(0);
+        }
+
+        #mainContent:focus {
+            outline: none;
+        }
+
+        #mainContent,
+        #friendship,
+        #dreamCar {
+            scroll-margin-top: 100px;
+        }
+
+        /* ==================================
+           COMPACT PAGE HEADER
+        =================================== */
+
+        .background-page-topline {
+            padding: 28px 0 0;
+            background: var(--cream);
+        }
+
+        .background-page-topline .hero-topline {
+            margin-bottom: 0;
+        }
+
+        .background-profile-section {
+            padding-top: 65px;
+        }
+
+        .background-profile-content h1 {
+            margin: 20px 0 25px;
+            font-family: var(--heading-font);
+            font-size: clamp(42px, 5vw, 72px);
+            font-weight: 500;
+            line-height: 1.12;
+            letter-spacing: -2px;
+            color: var(--ink);
+        }
+
+        .background-profile-content h1 em {
+            color: var(--olive);
+            font-weight: 400;
+        }
+
+        /* ==================================
+           PERSONAL BIODATA
+        =================================== */
+
+        .background-biodata {
+            margin-top: 35px;
+            padding: 25px;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-top: 3px solid var(--olive);
+        }
+
+        .background-biodata-title {
+            margin-top: 16px;
+            margin-bottom: 22px;
+            font-family: var(--heading-font);
+            font-size: clamp(27px, 3vw, 35px);
+            font-weight: 500;
+            color: var(--ink);
+            line-height: 1.25;
+            letter-spacing: -1px;
+        }
+
+        .background-biodata-title em {
+            color: var(--olive);
+            font-weight: 400;
+        }
+
+        .background-biodata-list {
+            margin: 0;
+            padding: 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .background-biodata-row {
+            display: grid;
+            grid-template-columns: 120px minmax(0, 1fr);
+            align-items: start;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .background-biodata-row dt {
+            color: var(--olive-dark);
+            font-family: var(--body-font);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.8;
+        }
+
+        .background-biodata-row dd {
+            margin: 0;
+            color: var(--brown);
+            font-family: var(--body-font);
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .background-biodata-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        /* ==================================
+           FAMILY PHOTOGRAPH
+        =================================== */
+
+        figure.background-photo-frame {
+            margin: 0;
+        }
+
+        figcaption.background-photo-caption {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* ==================================
+           INTERACTIVE INFORMATION CARDS
+        =================================== */
+
+        .background-fact-content {
+            display: block;
+        }
+
+        .background-fact-title {
+            display: block;
+            margin-bottom: 13px;
+            font-family: var(--heading-font);
+            font-size: clamp(24px, 2.5vw, 32px);
+            font-weight: 500;
+            line-height: 1.25;
+            letter-spacing: -1px;
+            color: var(--ink);
+        }
+
+        .background-fact-title em {
+            color: var(--olive);
+            font-weight: 400;
+        }
+
+        .background-fact-description {
+            display: block;
+            max-width: 270px;
+            color: var(--muted);
+            font-family: var(--body-font);
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .background-fact-bottom {
+            display: block;
+        }
+
+        /* HOBBIES LIST INSIDE INFORMATION MODAL */
+
+        .modal-interest-list {
+            margin: 20px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .modal-interest-list[hidden] {
+            display: none;
+        }
+
+        .modal-interest-list li {
+            position: relative;
+            margin-bottom: 8px;
+            padding: 12px 15px 12px 34px;
+            background: var(--cream);
+            border: 1px solid var(--line);
+            color: var(--olive-dark);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .modal-interest-list li::before {
+            content: "✳";
+            position: absolute;
+            left: 13px;
+            color: var(--terracotta);
+        }
+
+        /* ==================================
+           FRIENDSHIP SECTION
+        =================================== */
+
+        .background-friendship-section {
+            position: relative;
+            padding: 105px 0;
+            overflow: hidden;
+            background: var(--paper-dark, #EDE5D7);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .friendship-editorial-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding-bottom: 20px;
+            margin-bottom: 55px;
+            border-bottom: 1px solid var(--line);
+            color: var(--olive-dark);
+            font-family: var(--body-font);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .friendship-grid {
+            display: grid;
+            grid-template-columns:
+                minmax(0, 0.85fr)
+                minmax(0, 1.15fr);
+            align-items: center;
+            gap: clamp(35px, 6vw, 85px);
+        }
+
+        .friendship-content {
+            position: relative;
+            min-width: 0;
+        }
+
+        .friendship-content h2 {
+            margin: 25px 0;
+            font-family: var(--heading-font);
+            font-size: clamp(38px, 5vw, 65px);
+            font-weight: 500;
+            line-height: 1.12;
+            letter-spacing: -2px;
+            color: var(--ink);
+        }
+
+        .friendship-content h2 em {
+            display: block;
+            color: var(--olive);
+            font-weight: 400;
+        }
+
+        .friendship-lead {
+            margin-bottom: 22px;
+            font-family: var(--heading-font);
+            font-size: clamp(19px, 2vw, 25px);
+            line-height: 1.65;
+            color: var(--brown);
+        }
+
+        .friendship-description {
+            margin-bottom: 18px;
+            font-family: var(--body-font);
+            font-size: 13px;
+            line-height: 1.95;
+            color: var(--muted);
+        }
+
+        .friendship-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 28px 0;
+        }
+
+        .friendship-tags span {
+            padding: 9px 12px;
+            border: 1px solid var(--line);
+            background: var(--paper);
+            color: var(--olive-dark);
+            font-family: var(--body-font);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .friendship-gallery-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 18px;
+            margin-top: 8px;
+            padding-bottom: 7px;
+            border-bottom: 1px solid var(--olive);
+            color: var(--olive-dark);
+            font-family: var(--body-font);
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .friendship-gallery-link:hover {
+            color: var(--terracotta);
+        }
+
+        .friendship-gallery-link span {
+            transition: transform 0.3s ease;
+        }
+
+        .friendship-gallery-link:hover span {
+            transform: translate(3px, -3px);
+        }
+
+        /* FRIENDSHIP PHOTO FRAME */
+
+        .friendship-visual {
+            position: relative;
+            min-width: 0;
+            padding: 12px 12px 20px 0;
+        }
+
+        .friendship-visual::before {
+            content: "";
+            position: absolute;
+            top: 28px;
+            right: 0;
+            bottom: 0;
+            left: 20px;
+            border: 1px solid var(--olive-light);
+            pointer-events: none;
+        }
+
+        .friendship-photo-frame {
+            position: relative;
+            z-index: 1;
+            margin: 0;
+            padding: 17px;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            box-shadow:
+                0 10px 30px rgba(41, 44, 37, 0.06),
+                0 25px 50px rgba(41, 44, 37, 0.07);
+        }
+
+        .friendship-photo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 5px 3px 17px;
+            font-family: var(--body-font);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            color: var(--olive-dark);
+        }
+
+        .friendship-photo-button {
+            position: relative;
+            display: block;
+            width: 100%;
+            padding: 0;
+            overflow: hidden;
+            border: none;
+            background: var(--paper-dark);
+            cursor: zoom-in;
+        }
+
+        .friendship-photo-button img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+        }
+
+        .friendship-photo-button:hover img {
+            transform: scale(1.025);
+        }
+
+        .friendship-photo-expand {
+            position: absolute;
+            right: 13px;
+            bottom: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            background: var(--paper);
+            color: var(--olive-dark);
+            font-size: 20px;
+            transition:
+                background 0.3s ease,
+                color 0.3s ease;
+        }
+
+        .friendship-photo-button:hover
+        .friendship-photo-expand {
+            background: var(--olive-dark);
+            color: var(--paper);
+        }
+
+        .friendship-photo-caption {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 18px 3px 5px;
+        }
+
+        .friendship-caption-title {
+            display: block;
+            font-family: var(--heading-font);
+            font-size: 22px;
+            font-style: italic;
+            color: var(--brown);
+        }
+
+        .friendship-caption-label {
+            display: block;
+            margin-top: 6px;
+            font-family: var(--body-font);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--muted);
+        }
+
+        .friendship-caption-number {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--olive);
+        }
+
+        .friendship-decoration {
+            position: absolute;
+            top: -14px;
+            right: -9px;
+            z-index: 2;
+            color: var(--terracotta);
+            font-size: 45px;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .friendship-bottom-note {
+            margin-top: 40px;
+            padding-top: 22px;
+            border-top: 1px solid var(--line);
+            color: var(--olive-dark);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+        }
+
+        /* ==================================
+           LAMBORGHINI URUS DREAM SECTION
+        =================================== */
+
+        .dream-car-section {
+            position: relative;
+            padding: 100px 0;
+            overflow: hidden;
+            background: var(--olive-dark);
+            color: var(--cream);
+        }
+
+        .dream-car-editorial-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding-bottom: 22px;
+            margin-bottom: 45px;
+            border-bottom: 1px solid rgba(246, 241, 231, 0.25);
+            color: #D9D2C4;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .dream-car-heading {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            align-items: end;
+            gap: 50px;
+            margin-bottom: 45px;
+        }
+
+        .dream-car-heading h2 {
+            margin: 20px 0 0;
+            color: var(--cream);
+            font-family: var(--heading-font);
+            font-size: clamp(40px, 6vw, 78px);
+            font-weight: 500;
+            line-height: 1.1;
+            letter-spacing: -2px;
+        }
+
+        .dream-car-heading h2 em {
+            display: block;
+            color: #D8C7A7;
+            font-weight: 400;
+        }
+
+        .dream-car-heading p {
+            margin: 0;
+            color: #E1E5D9;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .dream-car-section .editorial-label {
+            color: #D9D2C4;
+        }
+
+        .dream-car-section .label-line {
+            background: #D9D2C4;
+        }
+
+        /* LARGE FEATURE PHOTOGRAPH */
+
+        .dream-car-main {
+            margin: 0;
+            padding: 12px;
+            background: var(--paper);
+            color: var(--ink);
+        }
+
+        .dream-car-photo-button {
+            position: relative;
+            display: block;
+            width: 100%;
+            padding: 0;
+            overflow: hidden;
+            border: none;
+            background: #252820;
+            cursor: zoom-in;
+        }
+
+        .dream-car-photo-button img {
+            display: block;
+            width: 100%;
+            object-fit: contain;
+            transition: transform 0.6s ease;
+        }
+
+        .dream-car-main img {
+            aspect-ratio: 16 / 9;
+        }
+
+        .dream-car-photo-button:hover img {
+            transform: scale(1.035);
+        }
+
+        .dream-car-expand {
+            position: absolute;
+            right: 15px;
+            bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 42px;
+            height: 42px;
+            background: var(--paper);
+            color: var(--olive-dark);
+            font-size: 20px;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .dream-car-photo-button:hover .dream-car-expand {
+            background: var(--olive-dark);
+            color: var(--paper);
+        }
+
+        .dream-car-main-caption {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 20px 12px 10px;
+        }
+
+        .dream-car-main-caption strong {
+            display: block;
+            font-family: var(--heading-font);
+            font-size: clamp(23px, 3vw, 35px);
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .dream-car-main-caption small {
+            display: block;
+            margin-top: 7px;
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+        }
+
+        .dream-car-main-caption > span {
+            color: var(--olive);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* THREE ADDITIONAL PHOTOGRAPHS */
+
+        .dream-car-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 22px;
+        }
+
+        .dream-car-gallery figure {
+            min-width: 0;
+            margin: 0;
+            padding: 8px;
+            background: var(--paper);
+        }
+
+        .dream-car-gallery img {
+            aspect-ratio: 4 / 3;
+        }
+
+        .dream-car-gallery figcaption {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 13px 5px 7px;
+            color: var(--olive-dark);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .dream-car-gallery .dream-car-expand {
+            width: 32px;
+            height: 32px;
+            right: 8px;
+            bottom: 8px;
+            font-size: 15px;
+        }
+
+        /* PERSONAL GOAL DETAILS */
+
+        .dream-car-details {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            align-items: center;
+            margin-top: 45px;
+            padding-top: 35px;
+            border-top: 1px solid rgba(246, 241, 231, 0.25);
+        }
+
+        .dream-car-details h3 {
+            margin: 0 0 15px;
+            color: var(--cream);
+            font-family: var(--heading-font);
+            font-size: clamp(30px, 4vw, 48px);
+            font-weight: 500;
+        }
+
+        .dream-car-details h3 em {
+            color: #D8C7A7;
+            font-weight: 400;
+        }
+
+        .dream-car-details p {
+            margin: 0;
+            color: #E1E5D9;
+            font-size: 13px;
+            line-height: 1.95;
+        }
+
+        .dream-car-goal {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            padding: 25px;
+            border: 1px solid rgba(246, 241, 231, 0.3);
+            background: rgba(246, 241, 231, 0.04);
+        }
+
+        .dream-car-goal-label {
+            display: block;
+            color: #D9D2C4;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .dream-car-goal-text {
+            display: block;
+            margin-top: 12px;
+            color: var(--cream);
+            font-family: var(--heading-font);
+            font-size: 23px;
+        }
+
+        .dream-car-age {
+            color: #D8C7A7;
+            font-family: var(--heading-font);
+            font-size: clamp(55px, 7vw, 85px);
+            font-style: italic;
+            line-height: 1;
+        }
+
+        .dream-car-bottom-note {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 35px;
+            color: #D9D2C4;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+        }
+
+        /* ==================================
+           SHARED PHOTO LIGHTBOX
+        =================================== */
+
+        .friendship-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background: rgba(30, 29, 24, 0.9);
+        }
+
+        .friendship-lightbox.show {
+            display: flex;
+        }
+
+        .friendship-lightbox-inner {
+            width: min(100%, 1000px);
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 20px;
+            background: var(--paper);
+        }
+
+        .friendship-lightbox-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding-bottom: 16px;
+            color: var(--olive-dark);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+        }
+
+        .friendship-lightbox-close {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--ink);
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .friendship-lightbox-close:hover {
+            background: var(--olive-dark);
+            color: var(--paper);
+        }
+
+        .friendship-lightbox-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--paper-dark);
+        }
+
+        .friendship-lightbox-image img {
+            display: block;
+            max-width: 100%;
+            max-height: 65vh;
+            object-fit: contain;
+        }
+
+        .friendship-lightbox-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 15px;
+            padding-top: 20px;
+        }
+
+        .friendship-lightbox-footer h2 {
+            margin-top: 7px;
+            font-family: var(--heading-font);
+            font-size: clamp(23px, 4vw, 34px);
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .friendship-lightbox-footer span {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--olive);
+        }
+
+        /* ==================================
+           KEYBOARD ACCESSIBILITY
+        =================================== */
+
+        .background-fact-card:focus-visible,
+        .background-modal-close:focus-visible,
+        .friendship-photo-button:focus-visible,
+        .friendship-lightbox-close:focus-visible,
+        .friendship-gallery-link:focus-visible {
+            outline: 2px solid var(--olive-dark);
+            outline-offset: 5px;
+        }
+
+        .dream-car-photo-button:focus-visible {
+            outline: 3px solid var(--terracotta);
+            outline-offset: 3px;
+        }
+
+        /* ==================================
+           TABLET RESPONSIVENESS
+        =================================== */
+
+        @media (max-width: 900px) {
+
+            .friendship-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .background-friendship-section {
+                padding: 80px 0;
+            }
+
+            .friendship-content {
+                max-width: 650px;
+            }
+
+            .friendship-visual {
+                max-width: 750px;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .dream-car-section {
+                padding: 80px 0;
+            }
+
+            .dream-car-heading,
+            .dream-car-details {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .dream-car-heading p {
+                max-width: 650px;
+            }
+
+            .dream-car-goal {
+                max-width: 450px;
+            }
+
+        }
+
+        /* ==================================
+           MOBILE RESPONSIVENESS
+        =================================== */
+
+        @media (max-width: 760px) {
+
+            .background-profile-section {
+                padding-top: 40px;
+            }
+
+            .background-biodata {
+                padding: 22px;
+                margin-top: 30px;
+            }
+
+            .background-biodata-row {
+                grid-template-columns: 110px minmax(0, 1fr);
+                gap: 12px;
+            }
+
+            .background-fact-title {
+                font-size: 30px;
+            }
+
+            .dream-car-gallery {
+                gap: 10px;
+            }
+
+        }
+
+        @media (max-width: 520px) {
+
+            .background-page-topline {
+                padding-top: 20px;
+            }
+
+            .background-profile-content h1 {
+                font-size: 43px;
+                letter-spacing: -1px;
+            }
+
+            .background-biodata {
+                padding: 20px;
+            }
+
+            .background-biodata-title {
+                font-size: 29px;
+            }
+
+            .background-biodata-row {
+                grid-template-columns: 1fr;
+                gap: 5px;
+                padding: 13px 0;
+            }
+
+            .background-biodata-row dt {
+                font-size: 9px;
+            }
+
+            .background-biodata-row dd {
+                font-size: 12px;
+            }
+
+            .background-friendship-section {
+                padding: 65px 0;
+            }
+
+            .friendship-editorial-header {
+                font-size: 8px;
+                letter-spacing: 0.8px;
+                margin-bottom: 35px;
+            }
+
+            .friendship-content h2 {
+                font-size: 40px;
+                letter-spacing: -1px;
+            }
+
+            .friendship-photo-frame {
+                padding: 10px;
+            }
+
+            .friendship-photo-header {
+                font-size: 8px;
+                letter-spacing: 0.5px;
+                padding-bottom: 12px;
+            }
+
+            .friendship-caption-title {
+                font-size: 19px;
+            }
+
+            .friendship-caption-label {
+                font-size: 8px;
+            }
+
+            .friendship-decoration {
+                font-size: 35px;
+                right: 0;
+            }
+
+            .dream-car-section {
+                padding: 65px 0;
+            }
+
+            .dream-car-editorial-header {
+                font-size: 8px;
+                margin-bottom: 30px;
+            }
+
+            .dream-car-heading {
+                margin-bottom: 30px;
+            }
+
+            .dream-car-heading h2 {
+                font-size: 43px;
+                letter-spacing: -1px;
+            }
+
+            .dream-car-main {
+                padding: 7px;
+            }
+
+            .dream-car-main-caption {
+                padding: 15px 7px 8px;
+            }
+
+            .dream-car-gallery {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                margin-top: 15px;
+            }
+
+            .dream-car-gallery img {
+                aspect-ratio: 16 / 10;
+            }
+
+            .dream-car-details {
+                margin-top: 30px;
+            }
+
+            .dream-car-goal {
+                padding: 20px;
+            }
+
+            .dream-car-goal-text {
+                font-size: 20px;
+            }
+
+            .dream-car-age {
+                font-size: 60px;
+            }
+
+            .friendship-lightbox {
+                padding: 12px;
+            }
+
+            .friendship-lightbox-inner {
+                padding: 12px;
+            }
+
+            .friendship-lightbox-header {
+                font-size: 8px;
+                letter-spacing: 0.5px;
+            }
+
+            .friendship-lightbox-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+        }
+
+        /* ==================================
+           REDUCED MOTION
+        =================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            .skip-link,
+            .background-fact-card,
+            .background-photo-frame,
+            .friendship-photo-button img,
+            .friendship-photo-expand,
+            .friendship-gallery-link span,
+            .dream-car-photo-button img,
+            .dream-car-expand {
+                transition: none;
+            }
+
+            .friendship-photo-button:hover img,
+            .friendship-gallery-link:hover span,
+            .dream-car-photo-button:hover img {
+                transform: none;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+        }
+/* ENLARGED FAMILY PORTRAIT */
+
+@media (min-width: 901px) {
+
+    .background-profile-grid {
+        align-items: start;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 65px;
+    }
+
+    .background-profile-visual {
+    align-self: center;
+    width: 100%;
+    max-width: none;
+}
+
+    figure.background-photo-frame {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    .background-photo-frame img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: none;
+        aspect-ratio: auto;
+        object-fit: contain;
+    }
+}
+    </style>
+
+    <noscript>
+        <style>
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+
+            @media (max-width: 760px) {
+
+                .main-nav {
+                    display: flex;
+                    position: static;
+                }
+
+                .header-inner {
+                    flex-wrap: wrap;
+                }
+
+                .menu-toggle {
+                    display: none;
+                }
+
+            }
+
+        </style>
+    </noscript>
+
+</head>
+
+<body>
+
+    <a href="#mainContent" class="skip-link">
+        Skip to main content
+    </a>
+
+    <!-- ==================================
+         NAVIGATION
+    =================================== -->
+
+    <header class="site-header">
+
+        <div class="header-inner container">
+
+            <a href="index.html" class="site-logo">
+                firhan<span class="logo-dot">.</span>journal
+            </a>
+
+            <nav class="main-nav" id="mainNav"
+                aria-label="Main navigation">
+
+                <a href="index.html" class="nav-link">
+                    Home
+                </a>
+
+                <a href="background.html"
+                    class="nav-link active"
+                    aria-current="page">
+                    Background
+                </a>
+
+                <a href="edu.html" class="nav-link">
+                    Education
+                </a>
+
+                <a href="exp.html" class="nav-link">
+                    Journey &amp; Milestones
+                </a>
+
+                <a href="gallery.html" class="nav-link">
+                    Gallery
+                </a>
+
+            </nav>
+
+            <button class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-controls="mainNav"
+                aria-expanded="false">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <main id="mainContent" tabindex="-1">
+
+        <!-- ==================================
+             COMPACT CHAPTER LABEL
+        =================================== -->
+
+        <div class="background-page-topline">
+
+            <div class="container">
+
+                <div class="hero-topline">
+
+                    <span>THE PERSONAL JOURNAL</span>
+
+                    <span>
+                        CHAPTER 01 &nbsp; / &nbsp; BACKGROUND
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ==================================
+             PERSONAL PROFILE
+        =================================== -->
+
+        <section class="background-profile-section">
+
+            <div class="container background-profile-grid">
+
+                <div class="background-profile-visual reveal">
+
+                    <figure class="background-photo-frame">
+
+                        <div class="background-photo-label">
+                            FIG. 02 — FAMILY MEMORIES
+                        </div>
+
+                        <img src="firhan2.jpg.jpeg"
+                            alt="Family photograph of Firhan and his family"
+                            decoding="async">
+
+                        <figcaption class="background-photo-caption">
+
+                            <span>FIRHAN ADIB &amp; FAMILY</span>
+
+                            <span>PERSONAL ARCHIVE</span>
+
+                        </figcaption>
+
+                    </figure>
+
+                    <div class="background-photo-decoration"
+                        aria-hidden="true">
+                        ✳
+                    </div>
+
+                </div>
+
+                <div class="background-profile-content reveal">
+
+                    <div class="editorial-label">
+
+                        <span class="label-line"></span>
+
+                        GETTING TO KNOW HIM
+
+                    </div>
+
+                    <h1>
+                        Meet
+                        <em>Firhan Adib.</em>
+                    </h1>
+
+                    <p class="background-profile-lead">
+                        A friendly, cheerful and funny individual
+                        from Kuching, Sarawak.
+                    </p>
+
+                    <p class="background-profile-description">
+                        Firhan Adib Bin Mohamad was born on
+                        2 January 2006. He is currently
+                        20 years old and lives in Matang Jaya,
+                        Kuching, Sarawak. He is the eldest
+                        of two children in his family.
+                    </p>
+
+                    <p class="background-profile-description">
+                        Currently pursuing his diploma in
+                        Information Management, Firhan's personal
+                        story extends beyond his academic life
+                        to include his family, friendships,
+                        interests and future ambitions.
+                    </p>
+
+                    <div class="background-profile-tags">
+
+                        <span>KUCHING, SARAWAK</span>
+
+                        <span>20 YEARS OLD</span>
+
+                        <span>ELDEST CHILD</span>
+
+                    </div>
+
+                    <!-- PERSONAL BIODATA -->
+
+                    <section class="background-biodata"
+                        aria-labelledby="biodataTitle">
+
+                        <div class="editorial-label">
+
+                            <span class="label-line"></span>
+
+                            PERSONAL RECORD
+
+                        </div>
+
+                        <h2 class="background-biodata-title"
+                            id="biodataTitle">
+
+                            Personal <em>Biodata.</em>
+
+                        </h2>
+
+                        <dl class="background-biodata-list">
+
+                            <div class="background-biodata-row">
+
+                                <dt>Full Name</dt>
+
+                                <dd>Firhan Adib Bin Mohamad</dd>
+
+                            </div>
+
+                            <div class="background-biodata-row">
+
+                                <dt>Date of Birth</dt>
+
+                                <dd>
+                                    <time datetime="2006-01-02">
+                                        2 January 2006
+                                    </time>
+                                </dd>
+
+                            </div>
+
+                            <div class="background-biodata-row">
+
+                                <dt>Age</dt>
+
+                                <dd>20 years old</dd>
+
+                            </div>
+
+                            <div class="background-biodata-row">
+
+                                <dt>Hometown</dt>
+
+                                <dd>Kuching, Sarawak</dd>
+
+                            </div>
+
+                            <div class="background-biodata-row">
+
+                                <dt>Residence</dt>
+
+                                <dd>Matang Jaya, Kuching, Sarawak</dd>
+
+                            </div>
+
+                            <div class="background-biodata-row">
+
+                                <dt>Siblings</dt>
+
+                                <dd>Eldest of two children</dd>
+
+                            </div>
+
+                            <div class="background-biodata-row">
+
+                                <dt>Current Status</dt>
+
+                                <dd>Diploma Student</dd>
+
+                            </div>
+
+                            <div class="background-biodata-row">
+
+                                <dt>Personality</dt>
+
+                                <dd>Friendly, cheerful and funny</dd>
+
+                            </div>
+
+                        </dl>
+
+                    </section>
+
+                    <div class="background-profile-signature">
+
+                        <span>THE STORY OF</span>
+
+                        <strong>Firhan Adib.</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================
+             INTERACTIVE INFORMATION CARDS
+        =================================== -->
+
+        <section class="background-facts-section section-spacing">
+
+            <div class="container">
+
+                <div class="background-section-heading reveal">
+
+                    <div>
+
+                        <div class="editorial-label">
+
+                            <span class="label-line"></span>
+
+                            THE LITTLE DETAILS
+
+                        </div>
+
+                        <h2 class="section-title">
+
+                            Behind the
+                            <em>Profile.</em>
+
+                        </h2>
+
+                    </div>
+
+                    <p>
+                        Select a card to discover more
+                        about Firhan's personal life,
+                        interests and future ambitions.
+                    </p>
+
+                </div>
+
+                <div class="background-facts-grid">
+
+                    <!-- CARD 01 -->
+
+                    <button class="background-fact-card reveal"
+                        type="button"
+                        data-fact="0"
+                        aria-haspopup="dialog"
+                        aria-controls="backgroundModal">
+
+                        <span class="background-fact-top">
+
+                            <span>01 / IDENTITY</span>
+
+                            <span class="background-fact-arrow"
+                                aria-hidden="true">
+                                ↗
+                            </span>
+
+                        </span>
+
+                        <span class="background-fact-content">
+
+                            <span class="background-fact-symbol"
+                                aria-hidden="true">
+                                ◉
+                            </span>
+
+                            <span class="background-fact-title">
+
+                                Personal <em>Identity.</em>
+
+                            </span>
+
+                            <span class="background-fact-description">
+
+                                His full name, age,
+                                and date of birth.
+
+                            </span>
+
+                        </span>
+
+                        <span class="background-fact-bottom">
+                            READ THE DETAILS
+                        </span>
+
+                    </button>
+
+                    <!-- CARD 02 -->
+
+                    <button class="background-fact-card reveal"
+                        type="button"
+                        data-fact="1"
+                        aria-haspopup="dialog"
+                        aria-controls="backgroundModal">
+
+                        <span class="background-fact-top">
+
+                            <span>02 / ORIGINS</span>
+
+                            <span class="background-fact-arrow"
+                                aria-hidden="true">
+                                ↗
+                            </span>
+
+                        </span>
+
+                        <span class="background-fact-content">
+
+                            <span class="background-fact-symbol"
+                                aria-hidden="true">
+                                ⌂
+                            </span>
+
+                            <span class="background-fact-title">
+
+                                His <em>Background.</em>
+
+                            </span>
+
+                            <span class="background-fact-description">
+
+                                His hometown, residence,
+                                and family background.
+
+                            </span>
+
+                        </span>
+
+                        <span class="background-fact-bottom">
+                            READ THE DETAILS
+                        </span>
+
+                    </button>
+
+                    <!-- CARD 03 -->
+
+                    <button class="background-fact-card reveal"
+                        type="button"
+                        data-fact="2"
+                        aria-haspopup="dialog"
+                        aria-controls="backgroundModal">
+
+                        <span class="background-fact-top">
+
+                            <span>03 / CHARACTER</span>
+
+                            <span class="background-fact-arrow"
+                                aria-hidden="true">
+                                ↗
+                            </span>
+
+                        </span>
+
+                        <span class="background-fact-content">
+
+                            <span class="background-fact-symbol"
+                                aria-hidden="true">
+                                ✧
+                            </span>
+
+                            <span class="background-fact-title">
+
+                                His <em>Personality.</em>
+
+                            </span>
+
+                            <span class="background-fact-description">
+
+                                Friendly, cheerful,
+                                and funny.
+
+                            </span>
+
+                        </span>
+
+                        <span class="background-fact-bottom">
+                            READ THE DETAILS
+                        </span>
+
+                    </button>
+
+                    <!-- CARD 04 -->
+
+                    <button class="background-fact-card reveal"
+                        type="button"
+                        data-fact="3"
+                        aria-haspopup="dialog"
+                        aria-controls="backgroundModal">
+
+                        <span class="background-fact-top">
+
+                            <span>04 / PASSIONS</span>
+
+                            <span class="background-fact-arrow"
+                                aria-hidden="true">
+                                ↗
+                            </span>
+
+                        </span>
+
+                        <span class="background-fact-content">
+
+                            <span class="background-fact-symbol"
+                                aria-hidden="true">
+                                ▣
+                            </span>
+
+                            <span class="background-fact-title">
+
+                                His <em>Interests.</em>
+
+                            </span>
+
+                            <span class="background-fact-description">
+
+                                Gaming, motorcycles,
+                                and airplane spotting.
+
+                            </span>
+
+                        </span>
+
+                        <span class="background-fact-bottom">
+                            READ THE DETAILS
+                        </span>
+
+                    </button>
+
+                    <!-- CARD 05 -->
+
+                    <button class="background-fact-card reveal"
+                        type="button"
+                        data-fact="4"
+                        aria-haspopup="dialog"
+                        aria-controls="backgroundModal">
+
+                        <span class="background-fact-top">
+
+                            <span>05 / EVERYDAY LIFE</span>
+
+                            <span class="background-fact-arrow"
+                                aria-hidden="true">
+                                ↗
+                            </span>
+
+                        </span>
+
+                        <span class="background-fact-content">
+
+                            <span class="background-fact-symbol"
+                                aria-hidden="true">
+                                ◷
+                            </span>
+
+                            <span class="background-fact-title">
+
+                                His <em>Lifestyle.</em>
+
+                            </span>
+
+                            <span class="background-fact-description">
+
+                                His life as a student
+                                beyond the classroom.
+
+                            </span>
+
+                        </span>
+
+                        <span class="background-fact-bottom">
+                            READ THE DETAILS
+                        </span>
+
+                    </button>
+
+                    <!-- CARD 06 -->
+
+                    <button class="background-fact-card reveal"
+                        type="button"
+                        data-fact="5"
+                        aria-haspopup="dialog"
+                        aria-controls="backgroundModal">
+
+                        <span class="background-fact-top">
+
+                            <span>06 / THE FUTURE</span>
+
+                            <span class="background-fact-arrow"
+                                aria-hidden="true">
+                                ↗
+                            </span>
+
+                        </span>
+
+                        <span class="background-fact-content">
+
+                            <span class="background-fact-symbol"
+                                aria-hidden="true">
+                                ✦
+                            </span>
+
+                            <span class="background-fact-title">
+
+                                Future <em>Aspirations.</em>
+
+                            </span>
+
+                            <span class="background-fact-description">
+
+                                His dream of owning
+                                a Lamborghini Urus
+                                by the age of 30.
+
+                            </span>
+
+                        </span>
+
+                        <span class="background-fact-bottom">
+                            READ THE DETAILS
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================
+             FRIENDSHIP AND SOCIAL LIFE
+        =================================== -->
+
+        <section class="background-friendship-section"
+            id="friendship"
+            aria-labelledby="friendshipTitle">
+
+            <div class="container">
+
+                <div class="friendship-editorial-header reveal">
+
+                    <span>
+                        THE PERSONAL JOURNAL / SOCIAL LIFE
+                    </span>
+
+                    <span>
+                        THE PEOPLE IN HIS STORY ✳
+                    </span>
+
+                </div>
+
+                <div class="friendship-grid">
+
+                    <div class="friendship-content reveal">
+
+                        <div class="editorial-label">
+
+                            <span class="label-line"></span>
+
+                            FRIENDSHIP &amp; CONNECTIONS
+
+                        </div>
+
+                        <h2 id="friendshipTitle">
+
+                            Good Company,
+
+                            <em>Great Memories.</em>
+
+                        </h2>
+
+                        <p class="friendship-lead">
+
+                            Some of life's most memorable
+                            moments are the ones shared
+                            with friends.
+
+                        </p>
+
+                        <p class="friendship-description">
+
+                            Beyond his family background
+                            and academic journey, Firhan's
+                            friendships offer another
+                            perspective on his personal life.
+
+                        </p>
+
+                        <p class="friendship-description">
+
+                            This candid photograph captures
+                            an everyday moment with his
+                            friends, reflecting the social
+                            side of his personal journal.
+
+                        </p>
+
+                        <div class="friendship-tags">
+
+                            <span>FRIENDSHIP</span>
+
+                            <span>EVERYDAY LIFE</span>
+
+                            <span>SHARED MEMORIES</span>
+
+                        </div>
+
+                        <a href="gallery.html#photoArchive"
+                            class="friendship-gallery-link">
+
+                            Discover More Memories
+
+                            <span aria-hidden="true">↗</span>
+
+                        </a>
+
+                    </div>
+
+                    <div class="friendship-visual reveal">
+
+                        <span class="friendship-decoration"
+                            aria-hidden="true">
+                            ✳
+                        </span>
+
+                        <figure class="friendship-photo-frame">
+
+                            <div class="friendship-photo-header">
+
+                                <span>THE CANDID COLLECTION</span>
+
+                                <span>FIG. 06</span>
+
+                            </div>
+
+                            <button class="friendship-photo-button"
+                                id="openFriendshipPhoto"
+                                type="button"
+                                aria-label="Enlarge Firhan's candid photograph with friends"
+                                aria-haspopup="dialog"
+                                aria-controls="friendshipLightbox">
+
+                                <img src="firhan8.jpeg"
+                                    alt="A candid photograph of Firhan with his friends"
+                                    loading="lazy"
+                                    decoding="async">
+
+                                <span class="friendship-photo-expand"
+                                    aria-hidden="true">
+                                    ↗
+                                </span>
+
+                            </button>
+
+                            <figcaption class="friendship-photo-caption">
+
+                                <div>
+
+                                    <span class="friendship-caption-title">
+
+                                        Candid Connections.
+
+                                    </span>
+
+                                    <span class="friendship-caption-label">
+
+                                        FIRHAN &amp; FRIENDS / PERSONAL ARCHIVE
+
+                                    </span>
+
+                                </div>
+
+                                <span class="friendship-caption-number">
+
+                                    VOL. 01
+
+                                </span>
+
+                            </figcaption>
+
+                        </figure>
+
+                    </div>
+
+                </div>
+
+                <div class="friendship-bottom-note reveal">
+
+                    ✳ A LITTLE MOMENT, A LASTING MEMORY.
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================
+             NEW LAMBORGHINI URUS SECTION
+        =================================== -->
+
+        <section class="dream-car-section"
+            id="dreamCar"
+            aria-labelledby="dreamCarTitle">
+
+            <div class="container">
+
+                <div class="dream-car-editorial-header reveal">
+
+                    <span>
+                        THE PERSONAL JOURNAL / ASPIRATIONS
+                    </span>
+
+                    <span>
+                        THE ROAD AHEAD ✦
+                    </span>
+
+                </div>
+
+                <!-- SECTION HEADING -->
+
+                <div class="dream-car-heading reveal">
+
+                    <div>
+
+                        <div class="editorial-label light-label">
+
+                            <span class="label-line"></span>
+
+                            A PERSONAL AMBITION
+
+                        </div>
+
+                        <h2 id="dreamCarTitle">
+
+                            A Dream
+
+                            <em>Worth Pursuing.</em>
+
+                        </h2>
+
+                    </div>
+
+                    <p>
+                        Everyone has something they hope
+                        to achieve in the future. For Firhan,
+                        one of his personal ambitions is
+                        to own a Lamborghini Urus by
+                        the age of 30.
+                    </p>
+
+                </div>
+
+                <!-- MAIN LAMBORGHINI PHOTOGRAPH -->
+
+                <figure class="dream-car-main reveal">
+
+                    <button class="dream-car-photo-button"
+                        type="button"
+                        data-photo-number="01"
+                        aria-label="Enlarge Lamborghini Urus photograph one"
+                        aria-haspopup="dialog"
+                        aria-controls="dreamCarLightbox">
+
+                        <img src="firhan13.webp"
+                            alt="Lamborghini Urus dream car photograph"
+                            loading="lazy"
+                            decoding="async">
+
+                        <span class="dream-car-expand"
+                            aria-hidden="true">
+                            ↗
+                        </span>
+
+                    </button>
+
+                    <figcaption class="dream-car-main-caption">
+
+                        <div>
+
+                            <strong>Lamborghini Urus</strong>
+
+                            <small>
+                                THE DREAM CAR / PERSONAL ASPIRATION
+                            </small>
+
+                        </div>
+
+                        <span>01 / 04</span>
+
+                    </figcaption>
+
+                </figure>
+
+                <!-- ADDITIONAL CAR PHOTOGRAPHS -->
+
+                <div class="dream-car-gallery">
+
+                    <!-- PHOTOGRAPH 02 -->
+
+                    <figure class="reveal">
+
+                        <button class="dream-car-photo-button"
+                            type="button"
+                            data-photo-number="02"
+                            aria-label="Enlarge Lamborghini Urus photograph two"
+                            aria-haspopup="dialog"
+                            aria-controls="dreamCarLightbox">
+
+                            <img src="firhan14.webp"
+                                alt="Lamborghini Urus photograph two"
+                                loading="lazy"
+                                decoding="async">
+
+                            <span class="dream-car-expand"
+                                aria-hidden="true">
+                                ↗
+                            </span>
+
+                        </button>
+
+                        <figcaption>
+
+                            <span>THE URUS COLLECTION</span>
+
+                            <span>02 / 04</span>
+
+                        </figcaption>
+
+                    </figure>
+
+                    <!-- PHOTOGRAPH 03 -->
+
+                    <figure class="reveal">
+
+                        <button class="dream-car-photo-button"
+                            type="button"
+                            data-photo-number="03"
+                            aria-label="Enlarge Lamborghini Urus photograph three"
+                            aria-haspopup="dialog"
+                            aria-controls="dreamCarLightbox">
+
+                            <img src="firhan15.webp"
+                                alt="Lamborghini Urus photograph three"
+                                loading="lazy"
+                                decoding="async">
+
+                            <span class="dream-car-expand"
+                                aria-hidden="true">
+                                ↗
+                            </span>
+
+                        </button>
+
+                        <figcaption>
+
+                            <span>THE URUS COLLECTION</span>
+
+                            <span>03 / 04</span>
+
+                        </figcaption>
+
+                    </figure>
+
+                    <!-- PHOTOGRAPH 04 -->
+
+                    <figure class="reveal">
+
+                        <button class="dream-car-photo-button"
+                            type="button"
+                            data-photo-number="04"
+                            aria-label="Enlarge Lamborghini Urus photograph four"
+                            aria-haspopup="dialog"
+                            aria-controls="dreamCarLightbox">
+
+                            <img src="firhan16.webp"
+                                alt="Lamborghini Urus photograph four"
+                                loading="lazy"
+                                decoding="async">
+
+                            <span class="dream-car-expand"
+                                aria-hidden="true">
+                                ↗
+                            </span>
+
+                        </button>
+
+                        <figcaption>
+
+                            <span>THE URUS COLLECTION</span>
+
+                            <span>04 / 04</span>
+
+                        </figcaption>
+
+                    </figure>
+
+                </div>
+
+                <!-- PERSONAL GOAL -->
+
+                <div class="dream-car-details reveal">
+
+                    <div>
+
+                        <h3>
+
+                            Looking <em>Ahead.</em>
+
+                        </h3>
+
+                        <p>
+                            Owning a Lamborghini Urus is
+                            a personal goal that Firhan hopes
+                            to achieve as he continues his
+                            journey through education,
+                            work and adulthood.
+                        </p>
+
+                    </div>
+
+                    <div class="dream-car-goal">
+
+                        <div>
+
+                            <span class="dream-car-goal-label">
+
+                                THE TARGET
+
+                            </span>
+
+                            <span class="dream-car-goal-text">
+
+                                Own his dream car
+
+                            </span>
+
+                            <span class="dream-car-goal-label"
+                                style="margin-top: 10px;">
+
+                                BY THE AGE OF
+
+                            </span>
+
+                        </div>
+
+                        <span class="dream-car-age">
+
+                            30
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="dream-car-bottom-note reveal">
+
+                    <span>
+                        ✦ A PERSONAL GOAL FOR THE FUTURE.
+                    </span>
+
+                    <span>
+                        THE DREAM COLLECTION / VOL. 01
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================
+             NEXT CHAPTER
+        =================================== -->
+
+        <section class="background-next-section section-spacing">
+
+            <div class="container background-next-inner reveal">
+
+                <div class="editorial-label centered-label">
+
+                    <span class="label-line"></span>
+
+                    THE STORY CONTINUES
+
+                    <span class="label-line"></span>
+
+                </div>
+
+                <span class="background-next-number">
+
+                    NEXT CHAPTER / 02
+
+                </span>
+
+                <h2>
+
+                    Every Journey
+
+                    <em>Begins Somewhere.</em>
+
+                </h2>
+
+                <p>
+                    Discover Firhan's educational journey,
+                    from his early school years to his
+                    current studies at Universiti
+                    Teknologi MARA.
+                </p>
+
+                <a href="edu.html" class="editorial-button">
+
+                    Explore His Education
+
+                    <span aria-hidden="true">↗</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==================================
+         INTERACTIVE INFORMATION MODAL
+    =================================== -->
+
+    <div class="background-modal"
+        id="backgroundModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+        aria-describedby="modalDescription"
+        aria-hidden="true">
+
+        <div class="background-modal-content">
+
+            <div class="background-modal-top">
+
+                <span>
+
+                    THE PERSONAL JOURNAL / BACKGROUND
+
+                </span>
+
+                <button class="background-modal-close"
+                    id="modalClose"
+                    type="button"
+                    aria-label="Close information window">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+            <div class="background-modal-body">
+
+                <span class="background-modal-icon"
+                    id="modalIcon"
+                    aria-hidden="true">
+
+                    ✳
+
+                </span>
+
+                <div class="editorial-label">
+
+                    <span class="label-line"></span>
+
+                    <span id="modalCategory">
+
+                        PERSONAL INFORMATION
+
+                    </span>
+
+                </div>
+
+                <h2 id="modalTitle">
+
+                    Personal Identity
+
+                </h2>
+
+                <p id="modalDescription"></p>
+
+                <!-- HTML UNORDERED LIST -->
+
+                <ul class="modal-interest-list"
+                    id="modalInterestList"
+                    hidden>
+
+                    <li>Gaming</li>
+
+                    <li>Riding Motorcycles</li>
+
+                    <li>Airplane Spotting</li>
+
+                </ul>
+
+            </div>
+
+            <div class="background-modal-bottom">
+
+                FIRHAN ADIB — PERSONAL ARCHIVE
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ==================================
+         FRIENDSHIP PHOTO LIGHTBOX
+    =================================== -->
+
+    <div class="friendship-lightbox"
+        id="friendshipLightbox"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="friendshipLightboxTitle"
+        aria-hidden="true">
+
+        <div class="friendship-lightbox-inner">
+
+            <div class="friendship-lightbox-header">
+
+                <span>
+
+                    THE PERSONAL JOURNAL / FRIENDSHIP
+
+                </span>
+
+                <button class="friendship-lightbox-close"
+                    id="closeFriendshipPhoto"
+                    type="button"
+                    aria-label="Close photograph viewer">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+            <div class="friendship-lightbox-image">
+
+                <img src="firhan8.jpeg"
+                    alt="A candid photograph of Firhan with his friends"
+                    loading="lazy">
+
+            </div>
+
+            <div class="friendship-lightbox-footer">
+
+                <div>
+
+                    <span>
+
+                        FRIENDSHIP / PERSONAL ARCHIVE
+
+                    </span>
+
+                    <h2 id="friendshipLightboxTitle">
+
+                        Candid Connections.
+
+                    </h2>
+
+                </div>
+
+                <span>FIG. 06</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ==================================
+         LAMBORGHINI URUS LIGHTBOX
+    =================================== -->
+
+    <div class="friendship-lightbox"
+        id="dreamCarLightbox"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dreamCarLightboxTitle"
+        aria-hidden="true">
+
+        <div class="friendship-lightbox-inner">
+
+            <div class="friendship-lightbox-header">
+
+                <span>
+
+                    THE PERSONAL JOURNAL / ASPIRATIONS
+
+                </span>
+
+                <button class="friendship-lightbox-close"
+                    id="closeDreamCarPhoto"
+                    type="button"
+                    aria-label="Close dream car photograph">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+            <div class="friendship-lightbox-image">
+
+                <img id="dreamCarLightboxImage"
+                    src="firhan13.webp"
+                    alt="Lamborghini Urus dream car"
+                    loading="lazy">
+
+            </div>
+
+            <div class="friendship-lightbox-footer">
+
+                <div>
+
+                    <span>
+
+                        THE DREAM CAR / PERSONAL ASPIRATION
+
+                    </span>
+
+                    <h2 id="dreamCarLightboxTitle">
+
+                        Lamborghini Urus.
+
+                    </h2>
+
+                </div>
+
+                <span id="dreamCarLightboxNumber">
+
+                    01 / 04
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ==================================
+         FOOTER
+    =================================== -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+
+                    <a href="index.html" class="footer-logo">
+
+                        firhan<span>.</span>journal
+
+                    </a>
+
+                    <p>
+                        A personal collection of stories,
+                        experiences, milestones, and
+                        memories that make up the
+                        journey of Firhan Adib.
+                    </p>
+
+                </div>
+
+                <nav class="footer-navigation"
+                    aria-label="Footer navigation">
+
+                    <span class="footer-heading">
+
+                        THE CHAPTERS
+
+                    </span>
+
+                    <a href="index.html">Home</a>
+
+                    <a href="background.html"
+                        aria-current="page">
+
+                        Background
+
+                    </a>
+
+                    <a href="edu.html">Education</a>
+
+                    <a href="exp.html">
+
+                        Journey &amp; Milestones
+
+                    </a>
+
+                    <a href="gallery.html">Gallery</a>
+
+                </nav>
+
+                <div class="footer-note">
+
+                    <span class="footer-heading">
+
+                        A LITTLE NOTE
+
+                    </span>
+
+                    <p>
+                        Every person has a story,
+                        and every story is worth telling.
+                    </p>
+
+                    <span class="footer-edition">
+
+                        EST. 2026 / VOL. 01
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <span>
+
+                    &copy; 2026 Firhan Adib's Personal Journal.
+
+                </span>
+
+                <span>
+
+                    IMD318 — INDIVIDUAL PROJECT
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- BACK TO TOP BUTTON -->
+
+    <button class="back-to-top"
+        id="backToTop"
+        type="button"
+        aria-label="Back to top">
+
+        ↑
+
+    </button>
+
+    <!-- ==================================
+         JAVASCRIPT
+    =================================== -->
+
+    <script>
+
+        /* ==================================
+           MOBILE NAVIGATION
+        =================================== */
+
+        const menuToggle =
+            document.getElementById("menuToggle");
+
+        const mainNav =
+            document.getElementById("mainNav");
+
+        function closeMenu() {
+
+            mainNav.classList.remove("open");
+
+            menuToggle.classList.remove("active");
+
+            menuToggle.setAttribute(
+                "aria-expanded", "false"
+            );
+
+            menuToggle.setAttribute(
+                "aria-label", "Open navigation menu"
+            );
+
+        }
+
+        menuToggle.addEventListener("click", function () {
+
+            const isOpen =
+                mainNav.classList.toggle("open");
+
+            menuToggle.classList.toggle("active", isOpen);
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen
+                    ? "Close navigation menu"
+                    : "Open navigation menu"
+            );
+
+        });
+
+        document.querySelectorAll(".nav-link")
+            .forEach(function (link) {
+
+                link.addEventListener("click", closeMenu);
+
+            });
+
+        document.addEventListener("click", function (event) {
+
+            if (
+                !mainNav.contains(event.target) &&
+                !menuToggle.contains(event.target)
+            ) {
+
+                closeMenu();
+
+            }
+
+        });
+
+        window.addEventListener("resize", function () {
+
+            if (window.innerWidth > 760) {
+
+                closeMenu();
+
+            }
+
+        });
+
+        /* ==================================
+           UPDATED PERSONAL INFORMATION
+        =================================== */
+
+        const factData = [
+
+            {
+                icon: "◉",
+
+                category: "01 / IDENTITY",
+
+                title: "Personal Identity",
+
+                description:
+                    "His full name is Firhan Adib Bin Mohamad. " +
+                    "He was born on 2 January 2006 and is currently " +
+                    "20 years old. He is pursuing his diploma " +
+                    "in Information Management."
+            },
+
+            {
+                icon: "⌂",
+
+                category: "02 / ORIGINS",
+
+                title: "His Background",
+
+                description:
+                    "Firhan comes from Kuching, Sarawak, " +
+                    "and currently lives in Matang Jaya, Kuching. " +
+                    "He is the eldest of two children in his family."
+            },
+
+            {
+                icon: "✧",
+
+                category: "03 / CHARACTER",
+
+                title: "His Personality",
+
+                description:
+                    "Firhan is described as a friendly, cheerful " +
+                    "and funny individual. These qualities reflect " +
+                    "his personality and the way he is known " +
+                    "by the people around him."
+            },
+
+            {
+                icon: "▣",
+
+                category: "04 / PASSIONS",
+
+                title: "His Interests",
+
+                description:
+                    "Firhan has several personal interests " +
+                    "that he enjoys during his free time:"
+            },
+
+            {
+                icon: "◷",
+
+                category: "05 / EVERYDAY LIFE",
+
+                title: "His Lifestyle",
+
+                description:
+                    "As a diploma student, Firhan's everyday " +
+                    "life includes his studies, time with family " +
+                    "and friends, and his personal interests."
+            },
+
+            {
+                icon: "✦",
+
+                category: "06 / THE FUTURE",
+
+                title: "Future Aspirations",
+
+                description:
+                    "One of Firhan's personal ambitions is " +
+                    "to own a Lamborghini Urus by the age of 30. " +
+                    "It is a goal that he hopes to achieve " +
+                    "as he continues his personal journey."
+            }
+
+        ];
+
+        /* ==================================
+           SHARED MODAL CONTROLS
+        =================================== */
+
+        const pageElements = document.querySelectorAll(
+            ".site-header, main, .site-footer, .skip-link, .back-to-top"
+        );
+
+        let previousFocus = null;
+
+        let previousOverflow = "";
+
+        let activeModal = null;
+
+        let activeCloseButton = null;
+
+        function showModal(modal, closeButton, trigger) {
+
+            if (activeModal) {
+                return;
+            }
+
+            previousFocus =
+                trigger || document.activeElement;
+
+            previousOverflow =
+                document.body.style.overflow;
+
+            activeModal = modal;
+
+            activeCloseButton = closeButton;
+
+            modal.classList.add("show");
+
+            modal.setAttribute(
+                "aria-hidden", "false"
+            );
+
+            document.body.style.overflow = "hidden";
+
+            closeButton.focus();
+
+            pageElements.forEach(function (element) {
+
+                element.inert = true;
+
+            });
+
+        }
+
+        function closeModal() {
+
+            if (!activeModal) {
+                return;
+            }
+
+            const modalToClose = activeModal;
+
+            pageElements.forEach(function (element) {
+
+                element.inert = false;
+
+            });
+
+            document.body.style.overflow =
+                previousOverflow;
+
+            if (previousFocus) {
+
+                previousFocus.focus();
+
+            }
+
+            modalToClose.classList.remove("show");
+
+            modalToClose.setAttribute(
+                "aria-hidden", "true"
+            );
+
+            activeModal = null;
+
+            activeCloseButton = null;
+
+            previousFocus = null;
+
+        }
+
+        /* ==================================
+           PERSONAL INFORMATION MODAL
+        =================================== */
+
+        const backgroundModal =
+            document.getElementById("backgroundModal");
+
+        const modalClose =
+            document.getElementById("modalClose");
+
+        const modalIcon =
+            document.getElementById("modalIcon");
+
+        const modalCategory =
+            document.getElementById("modalCategory");
+
+        const modalTitle =
+            document.getElementById("modalTitle");
+
+        const modalDescription =
+            document.getElementById("modalDescription");
+
+        const modalInterestList =
+            document.getElementById("modalInterestList");
+
+        const factCards =
+            document.querySelectorAll(".background-fact-card");
+
+        function openModal(index, trigger) {
+
+            const fact = factData[index];
+
+            if (!fact) {
+                return;
+            }
+
+            modalIcon.textContent = fact.icon;
+
+            modalCategory.textContent = fact.category;
+
+            modalTitle.textContent = fact.title;
+
+            modalDescription.textContent = fact.description;
+
+            // Display the unordered list only for the interests card.
+
+            modalInterestList.hidden = index !== 3;
+
+            showModal(
+                backgroundModal,
+                modalClose,
+                trigger
+            );
+
+        }
+
+        factCards.forEach(function (card) {
+
+            card.addEventListener("click", function () {
+
+                const index = Number(card.dataset.fact);
+
+                openModal(index, card);
+
+            });
+
+        });
+
+        modalClose.addEventListener(
+            "click", closeModal
+        );
+
+        backgroundModal.addEventListener(
+            "click", function (event) {
+
+                if (event.target === backgroundModal) {
+
+                    closeModal();
+
+                }
+
+            }
+        );
+
+        /* ==================================
+           FRIENDSHIP PHOTO LIGHTBOX
+        =================================== */
+
+        const friendshipLightbox =
+            document.getElementById("friendshipLightbox");
+
+        const openFriendshipPhoto =
+            document.getElementById("openFriendshipPhoto");
+
+        const closeFriendshipPhoto =
+            document.getElementById("closeFriendshipPhoto");
+
+        openFriendshipPhoto.addEventListener(
+            "click", function () {
+
+                showModal(
+                    friendshipLightbox,
+                    closeFriendshipPhoto,
+                    openFriendshipPhoto
+                );
+
+            }
+        );
+
+        closeFriendshipPhoto.addEventListener(
+            "click", closeModal
+        );
+
+        friendshipLightbox.addEventListener(
+            "click", function (event) {
+
+                if (event.target === friendshipLightbox) {
+
+                    closeModal();
+
+                }
+
+            }
+        );
+
+        /* ==================================
+           LAMBORGHINI URUS PHOTO LIGHTBOX
+        =================================== */
+
+        const dreamCarLightbox =
+            document.getElementById("dreamCarLightbox");
+
+        const dreamCarLightboxImage =
+            document.getElementById("dreamCarLightboxImage");
+
+        const dreamCarLightboxNumber =
+            document.getElementById("dreamCarLightboxNumber");
+
+        const closeDreamCarPhoto =
+            document.getElementById("closeDreamCarPhoto");
+
+        const dreamCarPhotoButtons =
+            document.querySelectorAll(".dream-car-photo-button");
+
+        dreamCarPhotoButtons.forEach(function (button) {
+
+            button.addEventListener("click", function () {
+
+                const selectedImage =
+                    button.querySelector("img");
+
+                const photoNumber =
+                    button.dataset.photoNumber;
+
+                dreamCarLightboxImage.src =
+                    selectedImage.getAttribute("src");
+
+                dreamCarLightboxImage.alt =
+                    selectedImage.alt;
+
+                dreamCarLightboxNumber.textContent =
+                    photoNumber + " / 04";
+
+                showModal(
+                    dreamCarLightbox,
+                    closeDreamCarPhoto,
+                    button
+                );
+
+            });
+
+        });
+
+        closeDreamCarPhoto.addEventListener(
+            "click", closeModal
+        );
+
+        dreamCarLightbox.addEventListener(
+            "click", function (event) {
+
+                if (event.target === dreamCarLightbox) {
+
+                    closeModal();
+
+                }
+
+            }
+        );
+
+        /* ==================================
+           KEYBOARD ACCESSIBILITY
+        =================================== */
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+
+                if (activeModal) {
+
+                    closeModal();
+
+                } else if (mainNav.classList.contains("open")) {
+
+                    closeMenu();
+
+                    menuToggle.focus();
+
+                }
+
+            }
+
+            if (
+                event.key === "Tab" &&
+                activeModal &&
+                activeCloseButton
+            ) {
+
+                event.preventDefault();
+
+                activeCloseButton.focus();
+
+            }
+
+        });
+
+        /* ==================================
+           SCROLL REVEAL ANIMATION
+        =================================== */
+
+        const revealElements =
+            document.querySelectorAll(".reveal");
+
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
+
+        if (
+            "IntersectionObserver" in window &&
+            !reducedMotion.matches
+        ) {
+
+            const revealObserver =
+                new IntersectionObserver(
+
+                    function (entries, observer) {
+
+                        entries.forEach(function (entry) {
+
+                            if (entry.isIntersecting) {
+
+                                entry.target.classList.add(
+                                    "visible"
+                                );
+
+                                observer.unobserve(
+                                    entry.target
+                                );
+
+                            }
+
+                        });
+
+                    },
+
+                    {
+                        threshold: 0.05
+                    }
+
+                );
+
+            revealElements.forEach(function (element) {
+
+                revealObserver.observe(element);
+
+            });
+
+        } else {
+
+            revealElements.forEach(function (element) {
+
+                element.classList.add("visible");
+
+            });
+
+        }
+
+        document.addEventListener(
+            "focusin", function (event) {
+
+                const revealParent =
+                    event.target.closest(".reveal");
+
+                if (revealParent) {
+
+                    revealParent.classList.add("visible");
+
+                }
+
+            }
+        );
+
+        /* ==================================
+           BACK TO TOP BUTTON
+        =================================== */
+
+        const backToTop =
+            document.getElementById("backToTop");
+
+        function updateBackToTop() {
+
+            const isVisible =
+                window.scrollY > 400;
+
+            backToTop.classList.toggle(
+                "show", isVisible
+            );
+
+            backToTop.tabIndex =
+                isVisible ? 0 : -1;
+
+            backToTop.setAttribute(
+                "aria-hidden", String(!isVisible)
+            );
+
+        }
+
+        window.addEventListener(
+            "scroll",
+            updateBackToTop,
+            { passive: true }
+        );
+
+        updateBackToTop();
+
+        backToTop.addEventListener("click", function () {
+
+            document.getElementById("mainContent")
+                .focus({ preventScroll: true });
+
+            window.scrollTo({
+
+                top: 0,
+
+                behavior: reducedMotion.matches
+                    ? "auto"
+                    : "smooth"
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

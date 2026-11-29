@@ -1,0 +1,2561 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F6F1E7">
+
+    <title>Gallery | Firhan Adib's Personal Journal</title>
+
+    <meta name="description" content="Explore Firhan Adib's photographs, internship experiences, favourite music and social media profiles.">
+
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* ACCESSIBILITY */
+
+        .gallery-skip-link {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            z-index: 10000;
+            padding: 12px 20px;
+            background: var(--olive-dark, #48553D);
+            color: #FFFCF6;
+            border: 2px solid #F6F1E7;
+            font-size: 13px;
+            font-weight: 700;
+            transform: translateY(-200%);
+        }
+
+        .gallery-skip-link:focus {
+            transform: translateY(0);
+            outline: 2px solid #B77B60;
+            outline-offset: 3px;
+        }
+
+        #mainContent,
+        #photoArchive,
+        #favouriteSong,
+        #musicVideo,
+        #contact,
+        #feedback {
+            scroll-margin-top: 100px;
+        }
+
+        .gallery-photo-card:focus-visible,
+        .gallery-filter-button:focus-visible,
+        .gallery-lightbox-close:focus-visible,
+        .gallery-spotify-button:focus-visible,
+        .gallery-social-card:focus-visible {
+            outline: 2px solid var(--olive-dark, #48553D);
+            outline-offset: 4px;
+        }
+
+        /* COMPACT PAGE OPENING */
+
+        .gallery-page-opening {
+            padding: 30px 0 35px;
+            background: var(--cream, #F6F1E7);
+        }
+
+        .gallery-page-opening .hero-topline {
+            margin-bottom: 35px;
+        }
+
+        .gallery-opening-content {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .gallery-opening-content h1 {
+            margin: 15px 0 0;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(42px, 5.5vw, 78px);
+            font-weight: 500;
+            line-height: 1.12;
+            color: var(--ink, #292C25);
+        }
+
+        .gallery-opening-content h1 em {
+            font-weight: 400;
+            color: var(--olive, #687454);
+        }
+
+        .gallery-opening-content p {
+            max-width: 340px;
+            margin: 0;
+            color: var(--muted, #77766B);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* PHOTO ARCHIVE */
+
+        .gallery-archive-section {
+            padding: 35px 0 45px !important;
+        }
+
+        .gallery-archive-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .gallery-photo-card {
+            width: 100%;
+            min-width: 0;
+            text-align: left;
+            cursor: pointer;
+            padding: 0;
+            background: var(--paper, #FFFCF6);
+            border: 1px solid var(--line, #D9D2C4);
+            font-family: 'DM Sans', sans-serif;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .gallery-photo-card:hover {
+            box-shadow: 0 10px 25px rgba(41, 44, 37, 0.08);
+        }
+
+        .gallery-photo-image {
+            position: relative;
+            display: block;
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+            background: #e8dfd0;
+        }
+
+        .gallery-photo-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.45s ease;
+        }
+
+        .gallery-photo-card:hover .gallery-photo-image img {
+            transform: scale(1.05);
+        }
+
+        .gallery-photo-card.hide {
+            display: none !important;
+        }
+
+        .gallery-photo-expand {
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            background: var(--paper, #FFFCF6);
+            color: var(--olive-dark, #48553D);
+            font-size: 17px;
+            border-radius: 50%;
+        }
+
+        .gallery-photo-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 18px 15px;
+        }
+
+        .gallery-photo-category {
+            display: block;
+            color: var(--olive-dark, #48553D);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            line-height: 1.6;
+        }
+
+        .gallery-photo-title {
+            display: block;
+            margin-top: 8px;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(18px, 1.8vw, 24px);
+            font-weight: 500;
+            line-height: 1.3;
+            color: var(--ink, #292C25);
+        }
+
+        .gallery-photo-number {
+            font-size: 9px;
+            letter-spacing: 1px;
+            color: var(--muted, #77766B);
+            white-space: nowrap;
+        }
+
+        .gallery-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .gallery-filter-button {
+            padding: 11px 17px;
+            border: 1px solid var(--line, #D9D2C4);
+            background: transparent;
+            color: var(--olive-dark, #48553D);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+
+        .gallery-filter-button.active,
+        .gallery-filter-button:hover {
+            background: var(--olive-dark, #48553D);
+            border-color: var(--olive-dark, #48553D);
+            color: #FFFCF6;
+        }
+
+        /* Preserve group photographs without excessive cropping */
+
+        .gallery-photo-card[data-category="friends"] .gallery-photo-image img,
+        .gallery-photo-card[data-category="outreach"] .gallery-photo-image img,
+        .gallery-photo-card[data-category="internship"] .gallery-photo-image img {
+            object-fit: contain;
+        }
+
+        .gallery-archive-bottom {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 18px;
+            border-top: 1px solid var(--line, #D9D2C4);
+            color: var(--muted, #77766B);
+            font-size: 10px;
+            letter-spacing: 1.2px;
+        }
+
+        /* FAVOURITE SONG */
+
+        .gallery-music-section {
+            padding: 45px 0;
+            background: #f6f1e7;
+        }
+
+        .gallery-music-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 30px;
+            margin-bottom: 28px;
+        }
+
+        .gallery-music-heading .section-title {
+            font-size: clamp(36px, 4.5vw, 64px);
+            line-height: 1.15;
+        }
+
+        .gallery-music-heading p {
+            max-width: 350px;
+            line-height: 1.8;
+            color: var(--muted, #77766B);
+        }
+
+        .gallery-music-card {
+            display: grid;
+            grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+            background: #e8dfd0;
+            border: 1px solid rgba(72, 53, 37, 0.18);
+            overflow: hidden;
+        }
+
+        .gallery-music-cover {
+            display: block;
+            position: relative;
+            overflow: hidden;
+            min-height: 300px;
+            background: #d5c9b7;
+        }
+
+        .gallery-music-cover img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-music-cover:hover img {
+            transform: scale(1.04);
+        }
+
+        .gallery-music-cover-label {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 10px 14px;
+            background: #f6f1e7;
+            color: #49392c;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+        }
+
+        .gallery-music-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: clamp(25px, 4vw, 55px);
+        }
+
+        .gallery-music-eyebrow {
+            display: block;
+            margin-bottom: 18px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #826c56;
+        }
+
+        .gallery-music-content h3 {
+            margin: 0 0 10px;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 500;
+            line-height: 1.1;
+            color: #49392c;
+        }
+
+        .gallery-music-artist {
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 24px;
+            font-style: italic;
+            color: #6c5543;
+        }
+
+        .gallery-music-description {
+            max-width: 390px;
+            margin-bottom: 22px;
+            line-height: 1.9;
+            color: #625244;
+        }
+
+        .gallery-music-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .gallery-music-info span {
+            padding: 9px 13px;
+            border: 1px solid rgba(72, 53, 37, 0.25);
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #49392c;
+        }
+
+        .gallery-spotify-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding: 17px 27px;
+            background: #49392c;
+            color: #fffaf2;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .gallery-spotify-button:hover {
+            background: #725943;
+            transform: translateY(-3px);
+        }
+
+        .gallery-spotify-button svg {
+            width: 21px;
+            height: 21px;
+            fill: currentColor;
+        }
+
+        .gallery-music-note {
+            margin-top: 15px;
+            font-size: 10px;
+            letter-spacing: 0.5px;
+            color: #826c56;
+        }
+
+        /* CINEMATIC VIDEO */
+
+        .gallery-video-section {
+            padding: 45px 0 60px;
+            background: #f6f1e7;
+        }
+
+        .cinema-outer-frame {
+            background: #e8dfd0;
+            padding: 24px;
+            border: 1px solid #c9bba7;
+            box-shadow:
+                0 12px 25px rgba(55, 42, 30, 0.08),
+                0 35px 65px rgba(55, 42, 30, 0.10);
+        }
+
+        .cinema-frame-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 4px 6px 23px;
+            color: #665444;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .cinema-frame-star {
+            color: #aa775c;
+            font-size: 22px;
+        }
+
+        .cinema-inner-frame {
+            position: relative;
+            padding: 10px;
+            background: #49392c;
+        }
+
+        .gallery-video-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: #111;
+            border: none;
+        }
+
+        .gallery-video-frame video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #111;
+        }
+
+        .cinema-corner {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            border-color: #b58b6b;
+            border-style: solid;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .cinema-corner.top-left {
+            top: 3px;
+            left: 3px;
+            border-width: 2px 0 0 2px;
+        }
+
+        .cinema-corner.top-right {
+            top: 3px;
+            right: 3px;
+            border-width: 2px 2px 0 0;
+        }
+
+        .cinema-corner.bottom-left {
+            bottom: 3px;
+            left: 3px;
+            border-width: 0 0 2px 2px;
+        }
+
+        .cinema-corner.bottom-right {
+            bottom: 3px;
+            right: 3px;
+            border-width: 0 2px 2px 0;
+        }
+
+        .cinema-frame-footer {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 27px 6px 5px;
+        }
+
+        .cinema-track-label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #9a7158;
+        }
+
+        .cinema-track-details h3 {
+            margin: 0;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(24px, 3vw, 38px);
+            font-weight: 500;
+            color: #49392c;
+        }
+
+        .cinema-track-details h3 em {
+            font-weight: 400;
+            color: #76614d;
+        }
+
+        .cinema-frame-year {
+            padding-bottom: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            white-space: nowrap;
+            color: #826c56;
+        }
+
+        .gallery-media-credit {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 11px;
+            line-height: 1.8;
+            color: #625244;
+        }
+
+        /* SOCIAL MEDIA CONTACT */
+
+        .gallery-contact-section {
+            padding: 65px 0;
+            background: var(--paper, #FFFCF6);
+            border-top: 1px solid var(--line, #D9D2C4);
+        }
+
+        .gallery-contact-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 35px;
+        }
+
+        .gallery-contact-heading h2 {
+            margin: 15px 0 0;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(38px, 5vw, 65px);
+            font-weight: 500;
+            line-height: 1.15;
+            color: var(--ink, #292C25);
+        }
+
+        .gallery-contact-heading h2 em {
+            font-weight: 400;
+            color: var(--olive, #687454);
+        }
+
+        .gallery-contact-heading p {
+            max-width: 340px;
+            color: var(--muted, #77766B);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .gallery-social-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .gallery-social-card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            min-height: 220px;
+            padding: 24px;
+            background: var(--cream, #F6F1E7);
+            border: 1px solid var(--line, #D9D2C4);
+            color: var(--ink, #292C25);
+            text-decoration: none;
+            transition:
+                background 0.3s ease,
+                color 0.3s ease,
+                transform 0.3s ease;
+        }
+
+        a.gallery-social-card:hover {
+            transform: translateY(-5px);
+            background: var(--olive-dark, #48553D);
+            color: var(--paper, #FFFCF6);
+        }
+
+        .gallery-social-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .gallery-social-icon {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--line, #D9D2C4);
+            border-radius: 50%;
+            color: inherit;
+        }
+
+        .gallery-social-icon svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        .gallery-social-number {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            opacity: 0.7;
+        }
+
+        .gallery-social-card h3 {
+            margin: 0 0 8px;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 27px;
+            font-weight: 500;
+            color: inherit;
+        }
+
+        .gallery-social-handle {
+            margin-bottom: 22px;
+            font-size: 12px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+            opacity: 0.8;
+        }
+
+        .gallery-social-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid var(--line, #D9D2C4);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+        }
+
+        .gallery-social-arrow {
+            font-size: 17px;
+        }
+
+        .gallery-contact-note {
+            margin-top: 20px;
+            font-size: 11px;
+            line-height: 1.8;
+            color: var(--muted, #77766B);
+        }
+
+        .gallery-contact-end {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid var(--line, #D9D2C4);
+        }
+
+        .gallery-contact-end p {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 20px;
+            font-style: italic;
+            color: var(--olive, #687454);
+        }
+
+        /* LIGHTBOX */
+
+        .gallery-lightbox-image-wrap img {
+            max-width: 100%;
+            max-height: 65vh;
+            object-fit: contain;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 1000px) {
+
+            .gallery-archive-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .gallery-social-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+        @media (max-width: 760px) {
+
+            .gallery-opening-content,
+            .gallery-music-heading,
+            .gallery-contact-heading {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+            }
+
+            .gallery-archive-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 15px;
+            }
+
+            .gallery-music-card {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-music-cover {
+                min-height: 0;
+                aspect-ratio: 1 / 1;
+            }
+
+            .gallery-page-opening {
+                padding: 25px 0;
+            }
+
+            .gallery-page-opening .hero-topline {
+                margin-bottom: 25px;
+            }
+
+            .gallery-archive-section {
+                padding: 25px 0 35px !important;
+            }
+
+            .gallery-music-section,
+            .gallery-video-section,
+            .gallery-contact-section {
+                padding: 40px 0;
+            }
+
+            .gallery-music-content {
+                padding: 30px 25px;
+            }
+
+            .cinema-outer-frame {
+                padding: 12px;
+            }
+
+            .cinema-frame-header {
+                font-size: 8px;
+                letter-spacing: 1px;
+                padding-bottom: 15px;
+            }
+
+            .cinema-inner-frame {
+                padding: 6px;
+            }
+
+            .cinema-frame-footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                padding-top: 20px;
+            }
+
+            .cinema-frame-year {
+                font-size: 10px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .gallery-archive-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .gallery-photo-details {
+                flex-direction: column;
+                padding: 12px;
+            }
+
+            .gallery-photo-title {
+                font-size: 18px;
+            }
+
+            .gallery-photo-category {
+                font-size: 8px;
+                letter-spacing: 0.5px;
+            }
+
+            .gallery-photo-number {
+                font-size: 8px;
+            }
+
+            .gallery-filter-bar {
+                gap: 7px;
+            }
+
+            .gallery-filter-button {
+                padding: 9px 12px;
+                font-size: 11px;
+            }
+
+            .gallery-social-grid {
+                gap: 12px;
+            }
+
+            .gallery-social-card {
+                min-height: 190px;
+                padding: 16px;
+            }
+
+            .gallery-social-card h3 {
+                font-size: 23px;
+            }
+
+            .gallery-social-handle {
+                font-size: 11px;
+            }
+
+            .gallery-social-bottom {
+                font-size: 8px;
+            }
+
+            .gallery-social-top {
+                margin-bottom: 20px;
+            }
+
+        }
+
+        /* REDUCED MOTION */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            .gallery-photo-card,
+            .gallery-photo-image img,
+            .gallery-music-cover img,
+            .gallery-spotify-button,
+            .gallery-social-card {
+                transition: none;
+            }
+
+        }
+
+    </style>
+
+    <noscript>
+        <style>
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+
+            .gallery-filter-bar {
+                display: none;
+            }
+        </style>
+    </noscript>
+
+</head>
+
+<body>
+
+    <a href="#mainContent" class="gallery-skip-link">
+        Skip to main content
+    </a>
+
+    <!-- NAVIGATION -->
+
+    <header class="site-header">
+
+        <div class="header-inner container">
+
+            <a href="index.html" class="site-logo">
+                firhan<span class="logo-dot">.</span>journal
+            </a>
+
+            <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+
+                <a href="index.html" class="nav-link">Home</a>
+
+                <a href="background.html" class="nav-link">Background</a>
+
+                <a href="edu.html" class="nav-link">Education</a>
+
+                <a href="exp.html" class="nav-link">Journey &amp; Milestones</a>
+
+                <a href="gallery.html" class="nav-link active" aria-current="page">
+                    Gallery
+                </a>
+
+            </nav>
+
+            <button class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-controls="mainNav"
+                aria-expanded="false">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <main id="mainContent" tabindex="-1">
+
+        <!-- COMPACT GALLERY OPENING -->
+
+        <section class="gallery-page-opening">
+
+            <div class="container">
+
+                <div class="hero-topline">
+
+                    <span>THE PERSONAL JOURNAL</span>
+
+                    <span>CHAPTER 04 / GALLERY</span>
+
+                </div>
+
+                <div class="gallery-opening-content reveal">
+
+                    <div>
+
+                        <div class="editorial-label">
+
+                            <span class="label-line"></span>
+
+                            THE PHOTO ARCHIVE
+
+                        </div>
+
+                        <h1>
+                            Captured <em>&amp; Collected.</em>
+                        </h1>
+
+                    </div>
+
+                    <p>
+                        Explore Firhan's personal photographs,
+                        friendships, educational journey,
+                        community outreach and internship memories.
+                        Select any photograph to enlarge it.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PHOTO ARCHIVE -->
+
+        <section class="gallery-archive-section" id="photoArchive"
+            aria-label="Photo archive">
+
+            <div class="container">
+
+                <!-- PHOTO FILTERS -->
+
+                <div class="gallery-filter-bar reveal"
+                    role="group"
+                    aria-label="Filter photographs">
+
+                    <button type="button"
+                        class="gallery-filter-button active"
+                        data-filter="all"
+                        aria-pressed="true">
+                        All Photographs
+                    </button>
+
+                    <button type="button"
+                        class="gallery-filter-button"
+                        data-filter="portraits"
+                        aria-pressed="false">
+                        Portraits
+                    </button>
+
+                    <button type="button"
+                        class="gallery-filter-button"
+                        data-filter="family"
+                        aria-pressed="false">
+                        Family
+                    </button>
+
+                    <button type="button"
+                        class="gallery-filter-button"
+                        data-filter="education"
+                        aria-pressed="false">
+                        Education
+                    </button>
+
+                    <button type="button"
+                        class="gallery-filter-button"
+                        data-filter="friends"
+                        aria-pressed="false">
+                        Friends
+                    </button>
+
+                    <button type="button"
+                        class="gallery-filter-button"
+                        data-filter="outreach"
+                        aria-pressed="false">
+                        Community Outreach
+                    </button>
+
+                    <button type="button"
+                        class="gallery-filter-button"
+                        data-filter="internship"
+                        aria-pressed="false">
+                        Internship
+                    </button>
+
+                </div>
+
+                <div class="gallery-archive-grid">
+
+                    <!-- PHOTO 01: PORTRAIT -->
+
+                    <button class="gallery-photo-card reveal"
+                        type="button"
+                        data-category="portraits"
+                        data-gallery="0"
+                        aria-label="View Firhan's portrait"
+                        aria-haspopup="dialog"
+                        aria-controls="galleryLightbox">
+
+                        <span class="gallery-photo-image">
+
+                            <img src="firhan1.jpg.jpeg"
+                                alt="Portrait of Firhan Adib"
+                                loading="lazy">
+
+                            <span class="gallery-photo-expand" aria-hidden="true">↗</span>
+
+                        </span>
+
+                        <span class="gallery-photo-details">
+
+                            <span>
+                                <span class="gallery-photo-category">01 / PORTRAITS</span>
+                                <span class="gallery-photo-title">Meet Firhan</span>
+                            </span>
+
+                            <span class="gallery-photo-number">FIG. 01</span>
+
+                        </span>
+
+                    </button>
+
+                    <!-- PHOTO 02: FAMILY -->
+
+                    <button class="gallery-photo-card reveal"
+                        type="button"
+                        data-category="family"
+                        data-gallery="1"
+                        aria-label="View Firhan's family photograph"
+                        aria-haspopup="dialog"
+                        aria-controls="galleryLightbox">
+
+                        <span class="gallery-photo-image">
+
+                            <img src="firhan2.jpg.jpeg"
+                                alt="Firhan's family photograph"
+                                loading="lazy">
+
+                            <span class="gallery-photo-expand" aria-hidden="true">↗</span>
+
+                        </span>
+
+                        <span class="gallery-photo-details">
+
+                            <span>
+                                <span class="gallery-photo-category">02 / FAMILY</span>
+                                <span class="gallery-photo-title">Family Moments</span>
+                            </span>
+
+                            <span class="gallery-photo-number">FIG. 02</span>
+
+                        </span>
+
+                    </button>
+
+                    <!-- PHOTO 03: PRIMARY SCHOOL -->
+
+                    <button class="gallery-photo-card reveal"
+                        type="button"
+                        data-category="education"
+                        data-gallery="2"
+                        aria-label="View Firhan's primary school"
+                        aria-haspopup="dialog"
+                        aria-controls="galleryLightbox">
+
+                        <span class="gallery-photo-image">
+
+                            <img src="firhan4.jpg"
+                                alt="SK Satria Jaya, Firhan's primary school"
+                                loading="lazy">
+
+                            <span class="gallery-photo-expand" aria-hidden="true">↗</span>
+
+                        </span>
+
+                        <span class="gallery-photo-details">
+
+                            <span>
+                                <span class="gallery-photo-category">03 / EDUCATION</span>
+                                <span class="gallery-photo-title">SK Satria Jaya</span>
+                            </span>
+
+                            <span class="gallery-photo-number">FIG. 03</span>
+
+                        </span>
+
+                    </button>
+
+                    <!-- PHOTO 04: SECONDARY SCHOOL -->
+
+                    <button class="gallery-photo-card reveal"
+                        type="button"
+                        data-category="education"
+                        data-gallery="3"
+                        aria-label="View Firhan's secondary school"
+                        aria-haspopup="dialog"
+                        aria-controls="galleryLightbox">
+
+                        <span class="gallery-photo-image">
+
+                            <img src="firhan3.jpg"
+                                alt="SMK Matang Jaya, Firhan's secondary school"
+                                loading="lazy">
+
+                            <span class="gallery-photo-expand" aria-hidden="true">↗</span>
+
+                        </span>
+
+                        <span class="gallery-photo-details">
+
+                            <span>
+                                <span class="gallery-photo-category">04 / EDUCATION</span>
+                                <span class="gallery-photo-title">SMK Matang Jaya</span>
+                            </span>
+
+                            <span class="gallery-photo-number">FIG. 04</span>
+
+                        </span>
+
+                    </button>
+
+                    <!-- PHOTO 05: UNIVERSITY -->
+
+                    <button class="gallery-photo-card reveal"
+                        type="button"
+                        data-category="education"
+                        data-gallery="4"
+                        aria-label="View Firhan's university"
+                        aria-haspopup="dialog"
+                        aria-controls="galleryLightbox">
+
+                        <span class="gallery-photo-image">
+
+                            <img src="firhan5.jpg"
+                                alt="Universiti Teknologi MARA"
+                                loading="lazy">
+
+                            <span class="gallery-photo-expand" aria-hidden="true">↗</span>
+
+                        </span>
+
+                        <span class="gallery-photo-details">
+
+                            <span>
+                                <span class="gallery-photo-category">05 / EDUCATION</span>
+                                <span class="gallery-photo-title">Life at UiTM</span>
+                            </span>
+
+                            <span class="gallery-photo-number">FIG. 05</span>
+
+                        </span>
+
+                    </button>
+
+                    <!-- PHOTO 06: FRIENDS -->
+
+                    <button class="gallery-photo-card reveal"
+                        type="button"
+                        data-category="friends"
+                        data-gallery="5"
+                        aria-label="View Firhan's photograph with friends"
+                        aria-haspopup="dialog"
+                        aria-controls="galleryLightbox">
+
+                        <span class="gallery-photo-image">
+
+                            <img src="firhan8.jpeg"
+                                alt="A candid photograph of Firhan with his friends"
+                                loading="lazy">
+
+                            <span class="gallery-photo-expand" aria-hidden="true">↗</span>
+
+                        </span>
+
+                        <span class="gallery-photo-details">
+
+                            <span>
+                                <span class="gallery-photo-category">06 / FRIENDS</span>
+                                <span class="gallery-photo-title">Candid Connections</span>
+                            </span>
+
+                            <span class="gallery-photo-number">FIG. 06</span>
+
+                        </span>
+
+                    </button>
+
+                    <!-- PHOTO 07: OUTREACH -->
+
+                    <button class="gallery-photo-card reveal"
+                        type="button"
+                        data-category="outreach"
+                        data-gallery="6"
+                        aria-label="View Little Caliphs outreach photograph one"
+                        aria-haspopup="dialog"
+                        aria-controls="galleryLightbox">
+
+                        <span class="gallery-photo-image">
+
+                            <img src="firhan9.jpg"
+                                alt="Photograph from Little Caliphs Kota Samarahan outreach programme"
+                                loading="lazy">
+
+                            <span class="gallery-photo-expand" aria-hidden="true">↗</span>
+
+                        </span>
+
+                        <span class="gallery-photo-details">
+
+                            <span>
+                                <span class="gallery-photo-category">07 / COMMUNITY OUTREACH</span>
+                                <span class="gallery-photo-title">Beyond the Classroom</span>
+                            </span>
+
+                            <span class="gallery-photo-number">FIG. 07</span>
+
+                        </span>
+
+                    </button>
+
+                    <!-- PHOTO 08: OUTREACH -->
+
+                    <button class="gallery-photo-card reveal"
+                        type="button"
+                        data-category="outreach"
+                        data-gallery="7"
+                        aria-label="View Little Caliphs outreach photograph two"
+                        aria-haspopup="dialog"
+                        aria-controls="galleryLightbox">
+
+                        <span class="gallery-photo-image">
+
+                            <img src="firhan10.jpg"
+                                alt="A memory from Little Caliphs Kota Samarahan"
+                                loading="lazy">
+
+                            <span class="gallery-photo-expand" aria-hidden="true">↗</span>
+
+                        </span>
+
+                        <span class="gallery-photo-details">
+
+                            <span>
+                                <span class="gallery-photo-category">08 / COMMUNITY OUTREACH</span>
+                                <span class="gallery-photo-title">Little Caliphs Memories</span>
+                            </span>
+
+                            <span class="gallery-photo-number">FIG. 08</span>
+
+                        </span>
+
+                    </button>
+
+                    <!-- PHOTO 09: OUTREACH -->
+
+                    <button class="gallery-photo-card reveal"
+                        type="button"
+                        data-category="outreach"
+                        data-gallery="8"
+                        aria-label="View Little Caliphs outreach photograph three"
+                        aria-haspopup="dialog"
+                        aria-controls="galleryLightbox">
+
+                        <span class="gallery-photo-image">
+
+                            <img src="firhan11.jpg"
+                                alt="Another moment from the Little Caliphs outreach programme"
+                                loading="lazy">
+
+                            <span class="gallery-photo-expand" aria-hidden="true">↗</span>
+
+                        </span>
+
+                        <span class="gallery-photo-details">
+
+                            <span>
+                                <span class="gallery-photo-category">09 / COMMUNITY OUTREACH</span>
+                                <span class="gallery-photo-title">Meaningful Experiences</span>
+                            </span>
+
+                            <span class="gallery-photo-number">FIG. 09</span>
+
+                        </span>
+
+                    </button>
+
+                    <!-- PHOTO 10: OUTREACH -->
+
+                    <button class="gallery-photo-card reveal"
+                        type="button"
+                        data-category="outreach"
+                        data-gallery="9"
+                        aria-label="View Little Caliphs outreach photograph four"
+                        aria-haspopup="dialog"
+                        aria-controls="galleryLightbox">
+
+                        <span class="gallery-photo-image">
+
+                            <img src="firhan12.jpg"
+                                alt="A photograph documenting the Little Caliphs outreach programme"
+                                loading="lazy">
+
+                            <span class="gallery-photo-expand" aria-hidden="true">↗</span>
+
+                        </span>
+
+                        <span class="gallery-photo-details">
+
+                            <span>
+                                <span class="gallery-photo-category">10 / COMMUNITY OUTREACH</span>
+                                <span class="gallery-photo-title">A Day to Remember</span>
+                            </span>
+
+                            <span class="gallery-photo-number">FIG. 10</span>
+
+                        </span>
+
+                    </button>
+
+                    <!-- PHOTO 11: INTERNSHIP -->
+
+                    <button class="gallery-photo-card reveal"
+                        type="button"
+                        data-category="internship"
+                        data-gallery="10"
+                        aria-label="View internship photograph one"
+                        aria-haspopup="dialog"
+                        aria-controls="galleryLightbox">
+
+                        <span class="gallery-photo-image">
+
+                            <img src="firhan17.jpeg"
+                                alt="Firhan's internship photograph at Pustaka Negeri Sarawak, number one"
+                                loading="lazy">
+
+                            <span class="gallery-photo-expand" aria-hidden="true">↗</span>
+
+                        </span>
+
+                        <span class="gallery-photo-details">
+
+                            <span>
+                                <span class="gallery-photo-category">11 / INTERNSHIP</span>
+                                <span class="gallery-photo-title">The Internship Chapter</span>
+                            </span>
+
+                            <span class="gallery-photo-number">FIG. 11</span>
+
+                        </span>
+
+                    </button>
+
+                    <!-- PHOTO 12: INTERNSHIP -->
+
+                    <button class="gallery-photo-card reveal"
+                        type="button"
+                        data-category="internship"
+                        data-gallery="11"
+                        aria-label="View internship photograph two"
+                        aria-haspopup="dialog"
+                        aria-controls="galleryLightbox">
+
+                        <span class="gallery-photo-image">
+
+                            <img src="firhan18.jpeg"
+                                alt="Firhan's internship photograph at Pustaka Negeri Sarawak, number two"
+                                loading="lazy">
+
+                            <span class="gallery-photo-expand" aria-hidden="true">↗</span>
+
+                        </span>
+
+                        <span class="gallery-photo-details">
+
+                            <span>
+                                <span class="gallery-photo-category">12 / INTERNSHIP</span>
+                                <span class="gallery-photo-title">Life at Pustaka</span>
+                            </span>
+
+                            <span class="gallery-photo-number">FIG. 12</span>
+
+                        </span>
+
+                    </button>
+
+                    <!-- PHOTO 13: INTERNSHIP -->
+
+                    <button class="gallery-photo-card reveal"
+                        type="button"
+                        data-category="internship"
+                        data-gallery="12"
+                        aria-label="View internship photograph three"
+                        aria-haspopup="dialog"
+                        aria-controls="galleryLightbox">
+
+                        <span class="gallery-photo-image">
+
+                            <img src="firhan19.jpeg"
+                                alt="Firhan's internship photograph at Pustaka Negeri Sarawak, number three"
+                                loading="lazy">
+
+                            <span class="gallery-photo-expand" aria-hidden="true">↗</span>
+
+                        </span>
+
+                        <span class="gallery-photo-details">
+
+                            <span>
+                                <span class="gallery-photo-category">13 / INTERNSHIP</span>
+                                <span class="gallery-photo-title">Practical Experiences</span>
+                            </span>
+
+                            <span class="gallery-photo-number">FIG. 13</span>
+
+                        </span>
+
+                    </button>
+
+                    <!-- PHOTO 14: INTERNSHIP -->
+
+                    <button class="gallery-photo-card reveal"
+                        type="button"
+                        data-category="internship"
+                        data-gallery="13"
+                        aria-label="View internship photograph four"
+                        aria-haspopup="dialog"
+                        aria-controls="galleryLightbox">
+
+                        <span class="gallery-photo-image">
+
+                            <img src="firhan20.jpeg"
+                                alt="Firhan's internship photograph at Pustaka Negeri Sarawak, number four"
+                                loading="lazy">
+
+                            <span class="gallery-photo-expand" aria-hidden="true">↗</span>
+
+                        </span>
+
+                        <span class="gallery-photo-details">
+
+                            <span>
+                                <span class="gallery-photo-category">14 / INTERNSHIP</span>
+                                <span class="gallery-photo-title">Internship Memories</span>
+                            </span>
+
+                            <span class="gallery-photo-number">FIG. 14</span>
+
+                        </span>
+
+                    </button>
+
+                    <!-- PHOTO 15: INTERNSHIP -->
+
+                    <button class="gallery-photo-card reveal"
+                        type="button"
+                        data-category="internship"
+                        data-gallery="14"
+                        aria-label="View internship photograph five"
+                        aria-haspopup="dialog"
+                        aria-controls="galleryLightbox">
+
+                        <span class="gallery-photo-image">
+
+                            <img src="firhan21.jpeg"
+                                alt="Firhan's internship photograph at Pustaka Negeri Sarawak, number five"
+                                loading="lazy">
+
+                            <span class="gallery-photo-expand" aria-hidden="true">↗</span>
+
+                        </span>
+
+                        <span class="gallery-photo-details">
+
+                            <span>
+                                <span class="gallery-photo-category">15 / INTERNSHIP</span>
+                                <span class="gallery-photo-title">Learning Through Experience</span>
+                            </span>
+
+                            <span class="gallery-photo-number">FIG. 15</span>
+
+                        </span>
+
+                    </button>
+
+                    <!-- PHOTO 16: INTERNSHIP -->
+
+                    <button class="gallery-photo-card reveal"
+                        type="button"
+                        data-category="internship"
+                        data-gallery="15"
+                        aria-label="View internship photograph six"
+                        aria-haspopup="dialog"
+                        aria-controls="galleryLightbox">
+
+                        <span class="gallery-photo-image">
+
+                            <img src="firhan22.jpeg"
+                                alt="Firhan's internship photograph at Pustaka Negeri Sarawak, number six"
+                                loading="lazy">
+
+                            <span class="gallery-photo-expand" aria-hidden="true">↗</span>
+
+                        </span>
+
+                        <span class="gallery-photo-details">
+
+                            <span>
+                                <span class="gallery-photo-category">16 / INTERNSHIP</span>
+                                <span class="gallery-photo-title">A Meaningful Chapter</span>
+                            </span>
+
+                            <span class="gallery-photo-number">FIG. 16</span>
+
+                        </span>
+
+                    </button>
+
+                </div>
+
+                <div class="gallery-archive-bottom reveal">
+
+                    <span>✳ END OF THE PHOTO COLLECTION</span>
+
+                    <span id="galleryCount" aria-live="polite">
+                        SHOWING 16 PHOTOGRAPHS
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FAVOURITE SONG -->
+
+        <section class="gallery-music-section" id="favouriteSong">
+
+            <div class="container">
+
+                <div class="gallery-music-heading reveal">
+
+                    <div>
+
+                        <div class="editorial-label">
+
+                            <span class="label-line"></span>
+
+                            THE PERSONAL PLAYLIST
+
+                        </div>
+
+                        <h2 class="section-title">
+                            A Favourite <em>Soundtrack.</em>
+                        </h2>
+
+                    </div>
+
+                    <p>
+                        Discover Firhan's favourite song.
+                    </p>
+
+                </div>
+
+                <div class="gallery-music-card reveal">
+
+                    <a href="https://open.spotify.com/search/Justin%20Bieber%20YUKON"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="gallery-music-cover"
+                        aria-label="Find YUKON by Justin Bieber on Spotify">
+
+                        <img src="firhan6.jpeg"
+                            alt="SWAG album cover by Justin Bieber"
+                            loading="lazy">
+
+                        <span class="gallery-music-cover-label">
+                            FIRHAN'S FAVOURITE SONG ↗
+                        </span>
+
+                    </a>
+
+                    <div class="gallery-music-content">
+
+                        <span class="gallery-music-eyebrow">
+                            THE PERSONAL PLAYLIST / 001
+                        </span>
+
+                        <h3>YUKON</h3>
+
+                        <span class="gallery-music-artist">
+                            Justin Bieber
+                        </span>
+
+                        <p class="gallery-music-description">
+                            Featured on Justin Bieber's album SWAG,
+                            released in 2025, YUKON is Firhan's
+                            favourite song.
+                        </p>
+
+                        <div class="gallery-music-info">
+
+                            <span>ALBUM / SWAG</span>
+
+                            <span>2025</span>
+
+                            <span>FAVOURITE TRACK</span>
+
+                        </div>
+
+                        <a href="https://open.spotify.com/search/Justin%20Bieber%20YUKON"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="gallery-spotify-button">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                                aria-hidden="true">
+
+                                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.502 17.307a.748.748 0 0 1-1.03.247c-2.82-1.724-6.37-2.114-10.55-1.158a.75.75 0 0 1-.334-1.462c4.575-1.045 8.5-.596 11.667 1.342a.75.75 0 0 1 .247 1.031zm1.467-3.265a.938.938 0 0 1-1.289.309c-3.228-1.984-8.147-2.56-11.965-1.4a.938.938 0 0 1-.545-1.795c4.36-1.322 9.78-.68 13.49 1.597a.938.938 0 0 1 .308 1.289zm.126-3.4C15.226 8.343 8.846 8.13 5.152 9.247a1.125 1.125 0 0 1-.652-2.153c4.24-1.286 11.295-1.04 15.743 1.601a1.125 1.125 0 0 1 .308 1.289z"/>
+
+                            </svg>
+
+                            Listen on Spotify
+
+                            <span aria-hidden="true">↗</span>
+
+                        </a>
+
+                        <p class="gallery-music-note">
+                            ✳ OPENS SPOTIFY IN A NEW TAB
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MUSIC VIDEO -->
+
+        <section class="gallery-video-section" id="musicVideo">
+
+            <div class="container">
+
+                <div class="gallery-music-heading reveal">
+
+                    <div>
+
+                        <div class="editorial-label">
+
+                            <span class="label-line"></span>
+
+                            THE MUSIC VIDEO
+
+                        </div>
+
+                        <h2 class="section-title">
+                            Watch the <em>Music Video.</em>
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <div class="cinema-outer-frame reveal">
+
+                    <div class="cinema-frame-header">
+
+                        <span>THE PERSONAL JOURNAL</span>
+
+                        <span class="cinema-frame-star" aria-hidden="true">✳</span>
+
+                        <span>FILM NO. 001</span>
+
+                    </div>
+
+                    <div class="cinema-inner-frame">
+
+                        <span class="cinema-corner top-left" aria-hidden="true"></span>
+
+                        <span class="cinema-corner top-right" aria-hidden="true"></span>
+
+                        <span class="cinema-corner bottom-left" aria-hidden="true"></span>
+
+                        <span class="cinema-corner bottom-right" aria-hidden="true"></span>
+
+                        <div class="gallery-video-frame">
+
+                            <video id="firhanMusicVideo"
+                                controls
+                                playsinline
+                                preload="metadata"
+                                poster="firhan6.jpeg"
+                                aria-label="YUKON music video by Justin Bieber">
+
+                                <source src="Justin Bieber - YUKON.mp4"
+                                    type="video/mp4">
+
+                                Your browser does not support HTML5 video playback.
+
+                            </video>
+
+                        </div>
+
+                    </div>
+
+                    <div class="cinema-frame-footer">
+
+                        <div class="cinema-track-details">
+
+                            <span class="cinema-track-label">
+                                NOW SHOWING
+                            </span>
+
+                            <h3>
+                                YUKON <em>— Justin Bieber</em>
+                            </h3>
+
+                        </div>
+
+                        <span class="cinema-frame-year">
+                            SWAG / 2025
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <p class="gallery-media-credit">
+                    Music, music video and album artwork:
+                    Justin Bieber — YUKON, SWAG (2025).
+                    Rights belong to their respective copyright owners.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- SOCIAL MEDIA AND CONTACT -->
+
+        <section class="gallery-contact-section" id="contact">
+
+            <div class="container">
+
+                <!-- Compatibility with previous feedback links -->
+
+                <span id="feedback" aria-hidden="true"></span>
+
+                <div class="gallery-contact-heading reveal">
+
+                    <div>
+
+                        <div class="editorial-label">
+
+                            <span class="label-line"></span>
+
+                            BEYOND THE JOURNAL
+
+                        </div>
+
+                        <h2>
+                            Let's Stay <em>Connected.</em>
+                        </h2>
+
+                    </div>
+
+                    <p>
+                        Connect with Firhan through his social media
+                        profiles and discover more of his everyday life.
+                    </p>
+
+                </div>
+
+                <div class="gallery-social-grid">
+
+                    <!-- TIKTOK -->
+
+                    <a class="gallery-social-card reveal"
+                        href="https://www.tiktok.com/@firhaxn?_r=1&amp;_t=ZS-9BoLd6MRBBq"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Visit Firhan's TikTok profile">
+
+                        <div class="gallery-social-top">
+
+                            <span class="gallery-social-icon">
+
+                                <svg viewBox="0 0 24 24"
+                                    fill="currentColor"
+                                    aria-hidden="true">
+
+                                    <path d="M16.6 2h-3.4v13.6a3.1 3.1 0 1 1-2.7-3.1V9.1a6.5 6.5 0 1 0 6.1 6.5V8.7a8.1 8.1 0 0 0 5 1.7V7a5 5 0 0 1-5-5z"/>
+
+                                </svg>
+
+                            </span>
+
+                            <span class="gallery-social-number">01 / SOCIAL</span>
+
+                        </div>
+
+                        <h3>TikTok</h3>
+
+                        <span class="gallery-social-handle">
+                            @firhaxn
+                        </span>
+
+                        <span class="gallery-social-bottom">
+
+                            VIEW PROFILE
+
+                            <span class="gallery-social-arrow" aria-hidden="true">↗</span>
+
+                        </span>
+
+                    </a>
+
+                    <!-- INSTAGRAM -->
+
+                    <a class="gallery-social-card reveal"
+                        href="https://www.instagram.com/firhaxn?evlk=NHdwMHo2MzlwdjZq"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Visit Firhan's Instagram profile">
+
+                        <div class="gallery-social-top">
+
+                            <span class="gallery-social-icon">
+
+                                <svg viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    aria-hidden="true">
+
+                                    <rect x="3" y="3" width="18" height="18" rx="5"/>
+
+                                    <circle cx="12" cy="12" r="4"/>
+
+                                    <circle cx="17.5" cy="6.5" r="1"
+                                        fill="currentColor"
+                                        stroke="none"/>
+
+                                </svg>
+
+                            </span>
+
+                            <span class="gallery-social-number">02 / SOCIAL</span>
+
+                        </div>
+
+                        <h3>Instagram</h3>
+
+                        <span class="gallery-social-handle">
+                            @firhaxn
+                        </span>
+
+                        <span class="gallery-social-bottom">
+
+                            VIEW PROFILE
+
+                            <span class="gallery-social-arrow" aria-hidden="true">↗</span>
+
+                        </span>
+
+                    </a>
+
+                    <!-- THREADS -->
+
+                    <a class="gallery-social-card reveal"
+                        href="https://www.threads.com/@firhaxn"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Visit Firhan's Threads profile">
+
+                        <div class="gallery-social-top">
+
+                            <span class="gallery-social-icon">
+
+                                <svg viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true">
+
+                                    <path d="M19.5 8C18.5 4.5 16 3 12 3 6.5 3 3.5 6.5 3.5 12S6.5 21 12 21c4.7 0 7.5-2.5 7.5-5.7 0-3.5-3-5.2-6.7-5.2-3 0-5.1 1.3-5.1 3.5 0 2 1.5 3.2 3.7 3.2 3.3 0 4.8-2.6 4.8-5.7 0-3.5-1.6-5.2-4.4-5.2-1.8 0-3.1.8-3.9 2"/>
+
+                                </svg>
+
+                            </span>
+
+                            <span class="gallery-social-number">03 / SOCIAL</span>
+
+                        </div>
+
+                        <h3>Threads</h3>
+
+                        <span class="gallery-social-handle">
+                            @firhaxn
+                        </span>
+
+                        <span class="gallery-social-bottom">
+
+                            VIEW PROFILE
+
+                            <span class="gallery-social-arrow" aria-hidden="true">↗</span>
+
+                        </span>
+
+                    </a>
+
+                    <!-- DEMONSTRATION EMAIL -->
+
+                    <div class="gallery-social-card reveal">
+
+                        <div class="gallery-social-top">
+
+                            <span class="gallery-social-icon">
+
+                                <svg viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true">
+
+                                    <rect x="3" y="5" width="18" height="14" rx="2"/>
+
+                                    <path d="m3 7 9 6 9-6"/>
+
+                                </svg>
+
+                            </span>
+
+                            <span class="gallery-social-number">04 / CONTACT</span>
+
+                        </div>
+
+                        <h3>Email</h3>
+
+                        <span class="gallery-social-handle">
+                            firhan@gmail.com
+                        </span>
+
+                        <span class="gallery-social-bottom">
+
+                            DEMONSTRATION EMAIL
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <p class="gallery-contact-note">
+                    ✳ Social media links open in a new tab.
+                    The email address is provided for coursework
+                    demonstration purposes only.
+                </p>
+
+                <div class="gallery-contact-end reveal">
+
+                    <p>Thank you for exploring the journal.</p>
+
+                    <a href="index.html" class="editorial-button">
+
+                        Return to Home
+
+                        <span aria-hidden="true">↗</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+
+                    <a href="index.html" class="footer-logo">
+                        firhan<span>.</span>journal
+                    </a>
+
+                    <p>
+                        A personal journal documenting
+                        the life, journey, and memories
+                        of Firhan Adib Bin Mohamad.
+                    </p>
+
+                </div>
+
+                <nav class="footer-navigation" aria-label="Footer navigation">
+
+                    <span class="footer-heading">
+                        EXPLORE
+                    </span>
+
+                    <a href="index.html">Home</a>
+
+                    <a href="background.html">Background</a>
+
+                    <a href="edu.html">Education</a>
+
+                    <a href="exp.html">Journey &amp; Milestones</a>
+
+                    <a href="gallery.html" aria-current="page">Gallery</a>
+
+                    <a href="#contact">Contact</a>
+
+                </nav>
+
+                <div class="footer-note">
+
+                    <span class="footer-heading">
+                        A PERSONAL JOURNAL
+                    </span>
+
+                    <p>
+                        Every chapter tells a story.
+                        Every memory holds a meaning.
+                    </p>
+
+                    <span class="footer-edition">
+                        VOL. 01 / 2026
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <span>
+                    &copy; 2026 Firhan Adib. All rights reserved.
+                </span>
+
+                <span>
+                    MADE WITH PURPOSE &amp; CREATIVITY
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- IMAGE LIGHTBOX -->
+
+    <div class="gallery-lightbox"
+        id="galleryLightbox"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="galleryLightboxTitle"
+        aria-hidden="true">
+
+        <div class="gallery-lightbox-inner">
+
+            <div class="gallery-lightbox-header">
+
+                <span>
+                    THE PERSONAL JOURNAL / PHOTO ARCHIVE
+                </span>
+
+                <button class="gallery-lightbox-close"
+                    id="closeGalleryLightbox"
+                    type="button"
+                    aria-label="Close photograph viewer">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+            <div class="gallery-lightbox-image-wrap">
+
+                <img id="galleryLightboxImage"
+                    src="firhan1.jpg.jpeg"
+                    alt="Selected photograph">
+
+            </div>
+
+            <div class="gallery-lightbox-footer">
+
+                <div>
+
+                    <span id="galleryLightboxCategory">
+                        PORTRAITS
+                    </span>
+
+                    <h2 id="galleryLightboxTitle">
+                        Meet Firhan
+                    </h2>
+
+                </div>
+
+                <span id="galleryLightboxNumber">
+                    FIG. 01
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- BACK TO TOP -->
+
+    <button class="back-to-top"
+        id="backToTop"
+        type="button"
+        aria-label="Back to top"
+        aria-hidden="true"
+        tabindex="-1">
+
+        ↑
+
+    </button>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        /* MOBILE NAVIGATION */
+
+        const menuToggle = document.getElementById("menuToggle");
+        const mainNav = document.getElementById("mainNav");
+
+        function closeMenu() {
+
+            mainNav.classList.remove("open");
+            menuToggle.classList.remove("active");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+        }
+
+        menuToggle.addEventListener("click", () => {
+
+            const isOpen = mainNav.classList.toggle("open");
+
+            menuToggle.classList.toggle("active", isOpen);
+
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+            );
+
+        });
+
+        document.querySelectorAll(".main-nav a").forEach(link => {
+
+            link.addEventListener("click", closeMenu);
+
+        });
+
+        document.addEventListener("click", event => {
+
+            if (
+                !mainNav.contains(event.target) &&
+                !menuToggle.contains(event.target)
+            ) {
+
+                closeMenu();
+
+            }
+
+        });
+
+        /* GALLERY FILTERS */
+
+        const filterButtons = document.querySelectorAll(".gallery-filter-button");
+        const galleryItems = document.querySelectorAll(".gallery-photo-card");
+        const galleryCount = document.getElementById("galleryCount");
+
+        function updateGalleryCount(count) {
+
+            galleryCount.textContent =
+                "SHOWING " +
+                String(count).padStart(2, "0") +
+                (count === 1 ? " PHOTOGRAPH" : " PHOTOGRAPHS");
+
+        }
+
+        updateGalleryCount(galleryItems.length);
+
+        filterButtons.forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                filterButtons.forEach(btn => {
+
+                    btn.classList.remove("active");
+                    btn.setAttribute("aria-pressed", "false");
+
+                });
+
+                button.classList.add("active");
+                button.setAttribute("aria-pressed", "true");
+
+                const selectedFilter = button.dataset.filter;
+
+                let visibleCount = 0;
+
+                galleryItems.forEach(item => {
+
+                    const matches =
+                        selectedFilter === "all" ||
+                        item.dataset.category === selectedFilter;
+
+                    item.classList.toggle("hide", !matches);
+
+                    if (matches) {
+
+                        visibleCount++;
+                        item.classList.add("visible");
+
+                    }
+
+                });
+
+                updateGalleryCount(visibleCount);
+
+            });
+
+        });
+
+        /* IMAGE LIGHTBOX */
+
+        const galleryLightbox = document.getElementById("galleryLightbox");
+
+        const galleryLightboxImage = document.getElementById("galleryLightboxImage");
+
+        const galleryLightboxTitle = document.getElementById("galleryLightboxTitle");
+
+        const galleryLightboxCategory = document.getElementById("galleryLightboxCategory");
+
+        const galleryLightboxNumber = document.getElementById("galleryLightboxNumber");
+
+        const closeGalleryLightbox = document.getElementById("closeGalleryLightbox");
+
+        const pageElements = document.querySelectorAll(
+            ".site-header, main, .site-footer, .gallery-skip-link, .back-to-top"
+        );
+
+        let previousFocus = null;
+        let previousOverflow = "";
+
+        function openGalleryImage(item) {
+
+            const image = item.querySelector("img");
+
+            const title = item.querySelector(".gallery-photo-title");
+
+            const category = item.querySelector(".gallery-photo-category");
+
+            const number = item.querySelector(".gallery-photo-number");
+
+            previousFocus = item;
+            previousOverflow = document.body.style.overflow;
+
+            galleryLightboxImage.src = image.getAttribute("src");
+
+            galleryLightboxImage.alt = image.alt;
+
+            galleryLightboxTitle.textContent = title.textContent.trim();
+
+            galleryLightboxCategory.textContent = category.textContent.trim();
+
+            galleryLightboxNumber.textContent = number.textContent.trim();
+
+            galleryLightbox.classList.add("show");
+
+            galleryLightbox.setAttribute("aria-hidden", "false");
+
+            document.body.style.overflow = "hidden";
+
+            pageElements.forEach(element => {
+
+                element.inert = true;
+
+            });
+
+            closeGalleryLightbox.focus();
+
+        }
+
+        function closeGalleryImage() {
+
+            if (!galleryLightbox.classList.contains("show")) {
+
+                return;
+
+            }
+
+            pageElements.forEach(element => {
+
+                element.inert = false;
+
+            });
+
+            document.body.style.overflow = previousOverflow;
+
+            galleryLightbox.classList.remove("show");
+
+            if (previousFocus) {
+
+                previousFocus.focus();
+
+            }
+
+            galleryLightbox.setAttribute("aria-hidden", "true");
+
+        }
+
+        galleryItems.forEach(item => {
+
+            item.addEventListener("click", () => {
+
+                openGalleryImage(item);
+
+            });
+
+        });
+
+        closeGalleryLightbox.addEventListener("click", closeGalleryImage);
+
+        galleryLightbox.addEventListener("click", event => {
+
+            if (event.target === galleryLightbox) {
+
+                closeGalleryImage();
+
+            }
+
+        });
+
+        /* KEYBOARD ACCESSIBILITY */
+
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "Escape") {
+
+                if (galleryLightbox.classList.contains("show")) {
+
+                    closeGalleryImage();
+
+                } else if (mainNav.classList.contains("open")) {
+
+                    closeMenu();
+                    menuToggle.focus();
+
+                }
+
+            }
+
+            if (
+                event.key === "Tab" &&
+                galleryLightbox.classList.contains("show")
+            ) {
+
+                event.preventDefault();
+
+                closeGalleryLightbox.focus();
+
+            }
+
+        });
+
+        /* REDUCED MOTION */
+
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        /* BACK TO TOP */
+
+        const backToTop = document.getElementById("backToTop");
+
+        function updateBackToTop() {
+
+            const isVisible = window.scrollY > 350;
+
+            backToTop.classList.toggle("show", isVisible);
+
+            backToTop.tabIndex = isVisible ? 0 : -1;
+
+            backToTop.setAttribute(
+                "aria-hidden",
+                String(!isVisible)
+            );
+
+        }
+
+        window.addEventListener(
+            "scroll",
+            updateBackToTop,
+            { passive: true }
+        );
+
+        updateBackToTop();
+
+        backToTop.addEventListener("click", () => {
+
+            document.getElementById("mainContent").focus({
+                preventScroll: true
+            });
+
+            window.scrollTo({
+
+                top: 0,
+
+                behavior: reducedMotion ? "auto" : "smooth"
+
+            });
+
+        });
+
+        /* SCROLL REVEAL ANIMATIONS */
+
+        const revealElements = document.querySelectorAll(".reveal");
+
+        if ("IntersectionObserver" in window && !reducedMotion) {
+
+            const observer = new IntersectionObserver(entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+
+                threshold: 0.08,
+                rootMargin: "0px 0px 30px 0px"
+
+            });
+
+            revealElements.forEach(element => {
+
+                observer.observe(element);
+
+            });
+
+        } else {
+
+            revealElements.forEach(element => {
+
+                element.classList.add("visible");
+
+            });
+
+        }
+
+        document.addEventListener("focusin", event => {
+
+            const revealParent = event.target.closest(".reveal");
+
+            if (revealParent) {
+
+                revealParent.classList.add("visible");
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
